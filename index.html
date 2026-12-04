@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduate Ready</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ledger-paper pages. One bold moment (grid-paper hero, highlighter headline, ID badge); a quiet reading column everywhere else. */
+:root{
+  --paper:#F3F6F2; --card:#FFFFFF; --ink:#0F1C17; --muted:#46564F; --rule:#D3DCD5; --shade:rgba(15,28,23,.06);
+  --ledger:#0F5C47; --ledger-ink:#FFFFFF; --hilite:#FFD23F; --on-hilite:#1B1600;
+  --alert:#B83A22; --blue:#2F5FA7;
+  --alert-tint:rgba(184,58,34,.14); --led-tint:rgba(15,92,71,.12);
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B1310; --card:#121D18; --ink:#E8EFEA; --muted:#A3B5AC; --rule:#25352E; --shade:rgba(255,255,255,.06);
+    --ledger:#52C7A3; --ledger-ink:#06201A; --alert:#FF8A70; --blue:#8DB6F0;
+    --alert-tint:rgba(255,138,112,.16); --led-tint:rgba(82,199,163,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0B1310; --card:#121D18; --ink:#E8EFEA; --muted:#A3B5AC; --rule:#25352E; --shade:rgba(255,255,255,.06);
+  --ledger:#52C7A3; --ledger-ink:#06201A; --alert:#FF8A70; --blue:#8DB6F0;
+  --alert-tint:rgba(255,138,112,.16); --led-tint:rgba(82,199,163,.14);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);min-height:100%}
+a{color:var(--ledger);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ledger);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:.5rem;top:.5rem}
+h1,h2,h3{text-wrap:balance}
+
+/* header + menu */
+.site{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.site-in{max-width:68rem;margin:0 auto;padding:.55rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font:800 1.2rem/1 var(--f-display);letter-spacing:-.01em}
+.brand-mark{width:2rem;height:2rem;border-radius:.45rem;background:var(--ledger);color:var(--ledger-ink);display:grid;place-items:center;font:500 .78rem var(--f-mono)}
+nav.menu{margin-left:auto;display:flex;gap:.2rem;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+nav.menu a{padding:.5rem .8rem;border-radius:999px;text-decoration:none;color:var(--ink);font:600 .9rem var(--f-body);white-space:nowrap}
+nav.menu a:hover{background:var(--shade)}
+nav.menu a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+nav.menu .n{font-family:var(--f-mono);font-weight:500;margin-right:.3rem;opacity:.75}
+@media (max-width:640px){nav.menu{margin-left:0;width:100%;flex-wrap:wrap;overflow-x:visible}nav.menu a{padding:.4rem .7rem}}
+
+/* layout */
+.page{padding-bottom:3rem}
+.col{max-width:44rem;margin-inline:auto;padding-inline:1rem}
+.wide{max-width:68rem;margin-inline:auto;padding-inline:1rem}
+.grid-paper{background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+
+/* hero */
+.hero{border-bottom:1px solid var(--rule)}
+.hero-in{max-width:68rem;margin:0 auto;padding:3rem 1rem 2.75rem;display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center}
+@media (max-width:760px){.hero-in{grid-template-columns:1fr;padding-top:2rem}}
+h1.title{font:800 clamp(2.1rem,5.6vw,3.6rem)/1.04 var(--f-display);letter-spacing:-.02em;margin:.4rem 0 1rem}
+.mark{background:var(--hilite);color:var(--on-hilite);padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tagline{font:600 1.3rem/1.3 var(--f-display);color:var(--ledger);margin:0 0 .9rem}
+.lede{font-size:1.15rem;max-width:36rem;margin:0}
+.badge{justify-self:center;width:min(15rem,70%)}
+.badge svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* post head */
+.post-head{border-bottom:1px solid var(--rule)}
+.post-head .col{padding-top:2.75rem;padding-bottom:2rem}
+.eyebrow{font:500 .78rem/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ledger);margin:0}
+.question{font:500 1.1rem/1.4 var(--f-body);color:var(--muted);margin:0}
+
+/* prose */
+.prose{counter-reset:sec}
+.prose h2{counter-increment:sec;font:800 1.65rem/1.15 var(--f-display);letter-spacing:-.01em;margin:2.6rem 0 .7rem}
+.prose h2::before{content:counter(sec,decimal-leading-zero);display:block;font:500 .78rem var(--f-mono);letter-spacing:.08em;color:var(--ledger);margin-bottom:.35rem}
+.prose p{margin:.9rem 0;max-width:65ch}
+.prose ul,.prose ol{padding-left:1.25rem;margin:.9rem 0}
+.prose li{margin:.45rem 0}
+.prose strong{font-weight:700}
+h2.plain{counter-increment:none}
+.prose h2.plain::before{display:none}
+
+/* --- revision: overview, skills, theory spotlight --- */
+.prose h3{font:800 1.2rem/1.25 var(--f-display);letter-spacing:-.005em;margin:2.1rem 0 .55rem}
+.prose h2[id],.prose h3[id]{scroll-margin-top:5.5rem}
+@media (max-width:640px){.prose h2[id],.prose h3[id]{scroll-margin-top:7.5rem}}
+.k{display:block;font:500 .74rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ledger);margin-bottom:.3rem}
+.pill{display:inline-block;vertical-align:middle;margin-left:.55rem;padding:.1rem .55rem;border:1.5px solid var(--ledger);border-radius:999px;color:var(--ledger);font:500 .7rem var(--f-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.pill.emo{border-color:var(--blue);color:var(--blue)}
+.pill.both{border-color:var(--muted);color:var(--muted)}
+.prose ol.toc{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:1.1rem 0}
+.prose ol.toc li{margin:0}
+.toc button{padding:.4rem .8rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:600 .85rem var(--f-body);cursor:pointer}
+.toc button:hover{background:var(--ink);color:var(--paper)}
+.spot{margin:1.4rem 0;padding:1rem 1.1rem 1.05rem;background:var(--card);border:1.5px solid var(--ink);border-radius:.9rem;box-shadow:4px 4px 0 var(--hilite)}
+.spot .tag{display:inline-block;margin:0 0 .45rem;padding:.12rem .55rem;background:var(--hilite);color:var(--on-hilite);border-radius:.3rem;font:500 .74rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.spot p{margin:.2rem 0 0}
+.blk{display:grid;grid-template-columns:6.4rem 1fr;gap:.15rem .9rem;margin:.5rem 0;padding:.6rem .8rem;border-radius:.6rem}
+.blk .tag{font:500 .7rem/1.5 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+.blk p{margin:0;max-width:none}
+.blk.linh{background:var(--led-tint)}
+.blk.linh .tag{color:var(--ledger)}
+.blk.try{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--hilite)}
+@media (max-width:560px){.blk{grid-template-columns:1fr}}
+.cq{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.cq-c{border:1.5px solid var(--ink);border-radius:.7rem;padding:.7rem .75rem;background:var(--paper)}
+.cq-c b{display:block;font:800 1.05rem var(--f-display)}
+.cq-c i{display:block;font:500 .72rem/1.35 var(--f-mono);color:var(--muted);font-style:normal;margin:.1rem 0 .4rem}
+.cq-c ul{margin:0;padding-left:1rem;font-size:.88rem;line-height:1.4}
+.cq-c li{margin:.2rem 0}
+@media (max-width:560px){.cq{grid-template-columns:1fr}}
+ul.steps.long{grid-template-columns:1fr}
+ul.steps.long li{line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.8rem}
+.tags span{font:500 .72rem var(--f-mono);padding:.12rem .5rem;border:1px solid var(--rule);border-radius:999px;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule);border-radius:.7rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.95rem;line-height:1.45}
+th{font:500 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;text-align:left;background:var(--shade);color:var(--muted)}
+th,td{padding:.7rem .9rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+figure.fig{margin:1.75rem 0;padding:1rem;background:var(--card);border:1px solid var(--rule);border-radius:.9rem}
+figure.fig svg{display:block;width:100%;max-width:30rem;height:auto;margin-inline:auto}
+figcaption{font:400 .82rem/1.45 var(--f-mono);color:var(--muted);margin-top:.7rem;text-align:center}
+.note{border-left:4px solid var(--hilite);background:var(--card);padding:.8rem 1rem;border-radius:0 .6rem .6rem 0;margin:1.2rem 0}
+.note p{margin:0}
+
+/* svg tokens */
+.sv-card{fill:var(--card)} .sv-paper{fill:var(--paper)} .sv-line{stroke:var(--ink);stroke-width:1.5;fill:none}
+.sv-rule{stroke:var(--rule);stroke-width:1.5;fill:none} .sv-led{fill:var(--ledger)} .sv-hi{fill:var(--hilite)}
+.sv-alert{fill:var(--alert)} .sv-alert-t{fill:var(--alert-tint)} .sv-led-t{fill:var(--led-tint)} .sv-shade{fill:var(--shade)}
+.sv-curve{stroke:var(--ledger);stroke-width:3.5;fill:none;stroke-linecap:round}
+.t{font:500 14px var(--f-body);fill:var(--ink)} .tb{font:700 15px var(--f-display);fill:var(--ink)}
+.tm{font:500 12px var(--f-mono);fill:var(--muted)} .tw{font:700 14px var(--f-body);fill:var(--ledger-ink)}
+.th{font:700 16px var(--f-body);fill:var(--on-hilite)} .ta{font:700 14px var(--f-body);fill:var(--alert)}
+
+/* steps, cards, timeline */
+ul.steps,ol.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.75rem;margin:1rem 0}
+ul.steps li,ol.cards li{background:var(--card);border:1px solid var(--rule);border-radius:.8rem;padding:.9rem 1rem;margin:0}
+ul.steps strong{display:block;font:500 .8rem var(--f-mono);letter-spacing:.05em;color:var(--ledger);margin-bottom:.3rem}
+ol.cards{counter-reset:c}
+ol.cards li{counter-increment:c}
+ol.cards li::before{content:counter(c);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ledger);color:var(--ledger-ink);font:700 1rem var(--f-display);margin-bottom:.5rem}
+ul.timeline{list-style:none;padding:0 0 0 1.1rem;margin:1rem 0;border-left:3px solid var(--rule)}
+ul.timeline li{position:relative;margin:.6rem 0;padding-left:.4rem}
+ul.timeline li::before{content:"";position:absolute;left:calc(-1.1rem - 7px);top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--ledger);border:2px solid var(--paper)}
+ul.timeline strong{font:500 .9rem var(--f-mono);color:var(--ledger);margin-right:.4rem}
+ol.plain-ol{padding-left:1.4rem}
+
+/* eisenhower */
+.eis{display:grid;grid-template-columns:5.5rem 1fr 1fr;gap:.5rem;max-width:34rem;margin-inline:auto;font-size:.9rem;line-height:1.35}
+.eis>*{min-width:0}
+.eis-h,.eis-v{font:500 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.q{border:1.5px solid var(--rule);border-radius:.7rem;padding:.7rem;display:flex;flex-direction:column;gap:.25rem;min-height:6.2rem}
+.q b{font:700 .95rem var(--f-display)}
+.q.do{background:var(--alert-tint);border-color:var(--alert)}
+.q.plan{background:var(--led-tint);border-color:var(--ledger)}
+.q.ask{background:var(--shade)} .q.drop{background:transparent;border-style:dashed}
+
+/* widgets */
+.widget{margin:1.5rem 0;padding:1.1rem;background:var(--card);border:1px solid var(--rule);border-radius:.9rem}
+.widget h3{font:700 1.05rem/1.35 var(--f-display);margin:0 0 .75rem}
+.widget .sub{margin:-.35rem 0 .75rem;font-size:.9rem;color:var(--muted)}
+.opts{display:grid;gap:.5rem}
+.opts.scale{grid-template-columns:repeat(5,1fr)}
+.optbtn{position:relative;overflow:hidden;width:100%;text-align:left;padding:.7rem .9rem;border:1.5px solid var(--rule);border-radius:.65rem;background:var(--paper);color:var(--ink);font:500 1rem/1.35 var(--f-body);cursor:pointer}
+.optbtn:hover{border-color:var(--ledger)}
+.optbtn[aria-pressed="true"]{border-color:var(--ledger);box-shadow:inset 0 0 0 1px var(--ledger)}
+.optbtn .bar{position:absolute;inset:0 auto 0 0;background:var(--ledger);opacity:.18;width:0;transition:width .3s}
+.optbtn .lab{position:relative}
+.optbtn .pct{position:relative;float:right;font:500 .85rem var(--f-mono);margin-left:.6rem}
+.scale .optbtn{text-align:center;padding:.8rem 0;font:700 1.1rem var(--f-display)}
+.scale .optbtn .pct{float:none;display:block;margin:.1rem 0 0;font-size:.75rem}
+.scale-ends{display:flex;justify-content:space-between;font:500 .75rem var(--f-mono);color:var(--muted);margin-top:.35rem}
+.status{font-size:.88rem;color:var(--muted);margin:.7rem 0 0;min-height:1.2em}
+.linkbtn{background:none;border:0;padding:0;color:var(--ledger);font:inherit;text-decoration:underline;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.05rem;border-radius:.65rem;border:0;background:var(--ledger);color:var(--ledger-ink);font:700 .95rem var(--f-body);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+label.lbl{display:block;font:600 .85rem var(--f-body);margin:.8rem 0 .3rem}
+textarea,input[type=text],input[type=number],select{width:100%;padding:.6rem .7rem;border:1.5px solid var(--rule);border-radius:.55rem;background:var(--paper);color:var(--ink);font:400 1rem/1.4 var(--f-body)}
+textarea{min-height:6rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .7rem}
+.chip{padding:.35rem .75rem;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);font:600 .85rem var(--f-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prompt{margin:0 0 .5rem;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+.hint{font-size:.85rem;color:var(--muted)}
+ul.comments{list-style:none;padding:0;margin:1.1rem 0 0;display:grid;gap:.6rem}
+ul.comments li{margin:0;padding:.75rem .9rem;border:1px solid var(--rule);border-radius:.65rem;background:var(--paper)}
+.cmeta{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:baseline;font:500 .78rem var(--f-mono);color:var(--muted);margin-bottom:.3rem}
+.ctag{background:var(--hilite);color:var(--on-hilite);padding:.05rem .4rem;border-radius:.3rem;font-weight:500}
+.ctext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+
+/* audit */
+.audit-form{display:grid;grid-template-columns:1fr 6rem 11rem auto;gap:.5rem;align-items:end}
+@media (max-width:640px){.audit-form{grid-template-columns:1fr 1fr}.audit-form .wide-c{grid-column:1/-1}}
+.audit-form label.lbl{margin-top:0}
+.stack{display:flex;height:1.6rem;border-radius:.4rem;overflow:hidden;background:var(--shade);margin:1rem 0 .6rem}
+.stack span{display:block;height:100%}
+ul.legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.3rem .8rem;font-size:.9rem}
+ul.legend li{margin:0;display:flex;gap:.4rem;align-items:center}
+ul.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;flex:none}
+ul.entries{list-style:none;padding:0;margin:.9rem 0 0;display:grid;gap:.35rem}
+ul.entries li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;margin:0;padding:.45rem .7rem;border:1px solid var(--rule);border-radius:.5rem;background:var(--paper);font-size:.92rem}
+ul.entries .em{font:500 .8rem var(--f-mono);color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin:.6rem 0}
+.day{padding:.6rem 0;border:1.5px solid var(--rule);border-radius:.6rem;background:var(--paper);color:var(--ink);font:600 .8rem var(--f-mono);cursor:pointer}
+.day[aria-pressed="true"]{background:var(--ledger);color:var(--ledger-ink);border-color:var(--ledger)}
+
+/* start cards, cast */
+.cast{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;margin:1.1rem 0 .4rem;padding:0;list-style:none}
+.cast li{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:0;font:600 .9rem var(--f-body)}
+.cast svg{width:4.5rem;height:4.5rem;border-radius:50%;border:2px solid var(--ink)}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin:.9rem 0 2rem;padding:0;list-style:none}
+.start a{display:block;height:100%;padding:1.1rem 1.1rem 1.2rem;background:var(--card);border:1.5px solid var(--ink);border-radius:.9rem;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.start a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ledger)}
+.start .no{font:500 .8rem var(--f-mono);color:var(--ledger);display:block;margin-bottom:.4rem}
+.start h3{font:800 1.25rem/1.15 var(--f-display);margin:0 0 .4rem}
+.start p{margin:0;color:var(--muted);font-size:.95rem}
+.home-body{padding-top:2.2rem}
+.home-body p{max-width:46rem}
+.sec-label{font:800 1.4rem var(--f-display);margin:2rem 0 .2rem}
+
+/* refs, pager, footer */
+.refs{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule)}
+.refs h2{font:500 .8rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.refs ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.refs li{padding-left:1.6rem;text-indent:-1.6rem;margin:0;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2.5rem 0 0}
+.pager a{padding:.7rem 1rem;border:1.5px solid var(--ink);border-radius:.7rem;text-decoration:none;color:var(--ink);font-weight:600}
+.pager a:hover{background:var(--ink);color:var(--paper)}
+footer.site-foot{border-top:1px solid var(--rule);padding:1.4rem 1rem;text-align:center;font:500 .8rem var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:480px){body{font-size:1rem}.opts.scale .optbtn{font-size:1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- avatar sprite: original, generic characters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><clipPath id="avclip"><circle cx="40" cy="40" r="40"/></clipPath></defs>
+  <symbol id="av-linh" viewBox="0 0 80 80"><g clip-path="url(#avclip)">
+    <rect width="80" height="80" fill="#CDEBDD"/><path d="M10 82C10 62 24 55 40 55s30 7 30 27z" fill="#0F5C47"/>
+    <ellipse cx="40" cy="38" rx="17" ry="20" fill="#16110E"/><circle cx="40" cy="38" r="13" fill="#E8B896"/>
+    <path d="M24 35C27 20 53 20 56 35C48 29 32 29 24 35z" fill="#16110E"/>
+    <path d="M32 55l8 15 8-15" stroke="#fff" stroke-width="3" fill="none"/><rect x="35" y="68" width="10" height="9" rx="1.5" fill="#fff"/>
+  </g></symbol>
+  <symbol id="av-hart" viewBox="0 0 80 80"><g clip-path="url(#avclip)">
+    <rect width="80" height="80" fill="#E3E0F2"/><path d="M10 82C10 62 24 55 40 55s30 7 30 27z" fill="#1F2A44"/>
+    <path d="M32 55l8 12 8-12z" fill="#fff"/><path d="M38.5 59h3l1 12-2.5 4-2.5-4z" fill="#B83A22"/>
+    <circle cx="40" cy="37" r="14" fill="#F0C9A8"/><path d="M25 35C25 20 55 20 55 35C50 28 30 28 25 35z" fill="#A9ADB5"/>
+  </g></symbol>
+  <symbol id="av-priya" viewBox="0 0 80 80"><g clip-path="url(#avclip)">
+    <rect width="80" height="80" fill="#FBE3C8"/><path d="M10 82C10 62 24 55 40 55s30 7 30 27z" fill="#1F8A8A"/>
+    <ellipse cx="40" cy="42" rx="18" ry="24" fill="#16110E"/><circle cx="40" cy="38" r="13" fill="#B7794F"/>
+    <path d="M24 35C27 21 53 21 56 35C48 29 32 29 24 35z" fill="#16110E"/>
+    <path d="M23 38C22 18 58 18 57 38" stroke="#333" stroke-width="3" fill="none"/><circle cx="23" cy="40" r="4" fill="#333"/><circle cx="57" cy="40" r="4" fill="#333"/><path d="M57 43l-7 8" stroke="#333" stroke-width="2" fill="none"/>
+  </g></symbol>
+  <symbol id="av-nam" viewBox="0 0 80 80"><g clip-path="url(#avclip)">
+    <rect width="80" height="80" fill="#D8E8F7"/><path d="M10 82C10 62 24 55 40 55s30 7 30 27z" fill="#3B6EA8"/>
+    <path d="M29 56v26M51 56v26" stroke="#1D3557" stroke-width="4"/>
+    <circle cx="40" cy="37" r="14" fill="#E8B896"/><path d="M26 36C25 21 55 21 54 36C48 30 32 30 26 36z" fill="#16110E"/>
+  </g></symbol>
+  <symbol id="av-tanaka" viewBox="0 0 80 80"><g clip-path="url(#avclip)">
+    <rect width="80" height="80" fill="#E6E6E6"/><path d="M10 82C10 62 24 55 40 55s30 7 30 27z" fill="#202833"/>
+    <path d="M32 55l8 12 8-12z" fill="#fff"/><path d="M38.5 59h3l1 11-2.5 3-2.5-3z" fill="#5B6B8C"/>
+    <circle cx="40" cy="37" r="14" fill="#F0D2B4"/><path d="M26 35C26 20 54 20 54 35C50 28 36 26 26 35z" fill="#16110E"/>
+    <circle cx="34" cy="38" r="4.5" stroke="#222" stroke-width="1.6" fill="none"/><circle cx="46" cy="38" r="4.5" stroke="#222" stroke-width="1.6" fill="none"/><path d="M38.5 38h3" stroke="#222" stroke-width="1.6"/>
+  </g></symbol>
+</svg>
+
+<header class="site">
+  <div class="site-in">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">GR</span>Graduate Ready</a>
+    <nav class="menu" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#workplace-ready"><span class="n">1</span>Day One</a>
+      <a href="#stress-less"><span class="n">2</span>Stress Less</a>
+      <a href="#work-smarter"><span class="n">3</span>Work Smarter</a>
+      <a href="#community">Community</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="page" data-page="home">
+  <div class="hero grid-paper">
+    <div class="hero-in">
+      <div>
+        <h1 class="title"><span class="mark">Graduate Ready</span>: Surviving and Succeeding in Your First Job</h1>
+        <p class="tagline">The stuff your degree didn’t tell you.</p>
+        <p class="lede">Your first job comes with unwritten rules: what “no rush” really means, how to stay calm at month-end, how to leave on time. We decode them for new graduates in finance and international workplaces.</p>
+      </div>
+      <div class="badge" data-x>
+        <svg viewBox="0 0 260 340" role="img" aria-label="Staff badge: Graduate Ready, Linh, Analyst, Day 1">
+          <g transform="rotate(-4 130 170)">
+            <path d="M82 0l40 72M178 0l-40 72" stroke="var(--ledger)" stroke-width="13" fill="none"/>
+            <rect x="112" y="66" width="36" height="20" rx="5" fill="var(--muted)"/>
+            <rect x="40" y="84" width="180" height="240" rx="16" class="sv-card" stroke="var(--ink)" stroke-width="2.5"/>
+            <path d="M40 132V100a16 16 0 0 1 16-16h148a16 16 0 0 1 16 16v32z" class="sv-led"/>
+            <text x="130" y="115" text-anchor="middle" class="tw" style="font-family:var(--f-mono);font-size:13px;letter-spacing:.08em">GRADUATE READY</text>
+            <use href="#av-linh" x="88" y="148" width="84" height="84"/>
+            <text x="130" y="266" text-anchor="middle" class="tb" style="font-size:24px">Linh</text>
+            <text x="130" y="288" text-anchor="middle" class="tm" style="font-size:13px">Analyst · Day 1</text>
+            <g class="sv-line" style="stroke-width:3"><path d="M64 304v10M72 304v10M78 304v10M88 304v10M94 304v10M104 304v10M110 304v10M122 304v10M130 304v10M138 304v10M150 304v10M158 304v10M168 304v10M176 304v10M184 304v10M196 304v10"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide home-body">
+    <p>Meet Linh, a new analyst; her manager, Mr Hart; colleagues Priya and Nam; and client Mr Tanaka. They are fictional, based on common situations.</p>
+    <ul class="cast" aria-label="Characters">
+      <li><svg viewBox="0 0 80 80" role="img" aria-label="Linh"><use href="#av-linh"/></svg>Linh</li>
+      <li><svg viewBox="0 0 80 80" role="img" aria-label="Mr Hart"><use href="#av-hart"/></svg>Mr Hart</li>
+      <li><svg viewBox="0 0 80 80" role="img" aria-label="Priya"><use href="#av-priya"/></svg>Priya</li>
+      <li><svg viewBox="0 0 80 80" role="img" aria-label="Nam"><use href="#av-nam"/></svg>Nam</li>
+      <li><svg viewBox="0 0 80 80" role="img" aria-label="Mr Tanaka"><use href="#av-tanaka"/></svg>Mr Tanaka</li>
+    </ul>
+
+    <p class="sec-label">Overview</p>
+    <p>A new graduate needs three things: skills to fit into the workplace, ways to handle pressure, and methods to work accurately and fast. Each post gives the theory, the evidence and a story you can try.</p>
+
+    <p class="sec-label">Start here:</p>
+    <ul class="start">
+      <li><a href="#workplace-ready"><span class="no" data-x>Part 1</span><h3>Day One at the Bank</h3><p>skills and behaviours for the move from university to work</p>
+        <span class="tags" data-x><span>Communication</span><span>Listening</span><span>Language</span><span>Culture</span><span>Open mind</span><span>Body language</span><span>Technology</span><span>Clubs</span></span></a></li>
+      <li><a href="#stress-less"><span class="no" data-x>Part 2</span><h3>Sunday Night Dread Is Real</h3><p>the causes, consequences and management of workplace stress</p>
+        <span class="tags" data-x><span>Causes</span><span>Consequences</span><span>Management</span></span></a></li>
+      <li><a href="#work-smarter"><span class="no" data-x>Part 3</span><h3>Same Tasks, Different Finish Times</h3><p>methods for working accurately and fast</p>
+        <span class="tags" data-x><span>Technology</span><span>Teamwork</span><span>Good habits</span><span>Audit</span></span></a></li>
+    </ul>
+
+    <p class="sec-label">Vote, comment, share.</p>
+    <div data-poll="home-stage"></div>
+  </div>
+</section>
+
+<!-- ============ POST 1 ============ -->
+<section class="page" data-page="workplace-ready" hidden>
+  <header class="post-head grid-paper"><div class="col">
+    <p class="eyebrow" data-x>Part 1 · From Graduate to Professional</p>
+    <h1 class="title">Day One at the Bank: The Unwritten Rules Nobody Taught You</h1>
+    <p class="question" data-x>What does it take to become workplace-ready? The key skills and behaviours for the move from university to professional work.</p>
+  </div></header>
+  <article class="col prose">
+    <h2 class="plain">Overview: what “workplace-ready” means</h2>
+    <p>A degree shows that you can learn. A job asks you to apply what you know, with people you did not choose, in a place that has its own rules. NACE (2021) built its career-readiness model from employer research and named eight competencies, including communication, teamwork, professionalism and technology. Its 2026 employer survey again shows that employers look first for teamwork, problem-solving and communication in graduate candidates (NACE, 2026).</p>
+    <p>In finance the stakes are higher: one wrong number or misdirected email can affect a client. In an international bank there is a second layer: you must read cultures, not only jargon. This post covers eight skills, from the familiar ones (communication, technology) to the ones nobody teaches (listening, open-mindedness, body language). Each skill has the same pattern: what it means, why it matters with evidence, a moment from Linh’s first weeks, and something you can try.</p>
+    <ol class="toc" data-x aria-label="The eight skills">
+      <li><button type="button" data-jump="p1-comm">1 Communication</button></li>
+      <li><button type="button" data-jump="p1-listen">2 Listening</button></li>
+      <li><button type="button" data-jump="p1-lang">3 New languages</button></li>
+      <li><button type="button" data-jump="p1-culture">4 Different cultures</button></li>
+      <li><button type="button" data-jump="p1-open">5 Open-mindedness</button></li>
+      <li><button type="button" data-jump="p1-body">6 Body language</button></li>
+      <li><button type="button" data-jump="p1-tech">7 Technology</button></li>
+      <li><button type="button" data-jump="p1-clubs">8 Clubs and associations</button></li>
+    </ol>
+    <div class="spot">
+      <span class="tag">Theory spotlight · Cultural intelligence</span>
+      <p>Earley and Ang (2003) define cultural intelligence as a person’s capability to adapt to new cultural contexts. It has three parts: cognition (what you know), motivation (how much you want and dare to engage) and behaviour (what you actually do). We use the three parts as a map for the skills below. The mapping is our own reading, not part of their model.</p>
+    </div>
+    <figure class="fig" data-x>
+      <div class="cq">
+        <div class="cq-c"><b>Cognition</b><i>what you know</i><ul><li>3 New languages</li><li>4 Different cultures</li><li>6 Body language (reading it)</li></ul></div>
+        <div class="cq-c"><b>Motivation</b><i>how much you want to engage</i><ul><li>5 Open-mindedness</li><li>8 Clubs and associations</li></ul></div>
+        <div class="cq-c"><b>Behaviour</b><i>what you actually do</i><ul><li>1 Communication</li><li>2 Listening</li><li>6 Body language (sending it)</li><li>7 Technology (choosing the channel)</li></ul></div>
+      </div>
+      <figcaption>Cultural intelligence (Earley &amp; Ang, 2003): our own mapping of the eight skills.</figcaption>
+    </figure>
+
+    <h2 class="plain">Meet Linh: it’s 4 p.m. on Day One</h2>
+    <p>Linh, a brand-new analyst, receives a Teams message from her manager, Mr Hart: “Could you send me the draft by EOD? No rush.” She freezes. Is “EOD” 5 p.m. or midnight? Does “no rush” mean go home? Nobody covered this at university. Follow her through the eight skills.</p>
+
+    <h2>Eight skills, one by one</h2>
+
+    <h3 id="p1-comm"><span class="k">Skill 1</span>Communication: say it clearly, in the right channel</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Communication is getting a message across so that the other person understands it as you meant it. In writing and in speech it should be clear, concise, polite and sent through a suitable channel.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Employers rank it at the top: in NACE’s 2026 spring survey of 185 employers, teamwork, problem-solving and communication are the skills they most want to see (NACE, 2026). Channel choice is part of the skill. Media richness theory (Daft &amp; Lengel, 1986) argues that clear, routine information suits lean media such as email, while ambiguous messages need richer media such as a call. The theory predates Teams and Slack, so treat it as a guide, not a rule.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Mr Hart’s message is ambiguous. Linh could guess, or she could clarify kindly: “To deliver what you need, shall I send it by 5 p.m. today?” One short question saves a late night.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>End every task briefing with a two-line written recap: what, by when.</p></div>
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Channel</th><th>Best for</th><th>Risk with a diverse audience</th></tr></thead>
+      <tbody>
+        <tr><td>Chat (Teams, Slack)</td><td>Quick questions</td><td>Idioms and tone are misread; decisions get lost</td></tr>
+        <tr><td>Email</td><td>Numbers, decisions, clients</td><td>Slow; action points hide in long threads</td></tr>
+        <tr><td>Call or video</td><td>Sensitive or complex topics</td><td>Time zones, accents, connection; confirm in writing afterwards</td></tr>
+        <tr><td>Shared tracker or document</td><td>Team tasks and deadlines</td><td>Unclear ownership unless every task has a name and a date</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 420 266" role="img" aria-label="Flowchart for choosing a channel. Sensitive or complex: short call then written summary. Otherwise numbers, decisions or a client: email. Otherwise chat.">
+        <rect x="20" y="10" width="240" height="56" rx="12" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="140" y="44" text-anchor="middle" class="tb">Sensitive or complex?</text>
+        <path d="M260 38h22" class="sv-line"/><path d="M276 32l8 6-8 6" class="sv-line"/>
+        <text x="271" y="28" text-anchor="middle" class="tm">Yes</text>
+        <rect x="286" y="10" width="124" height="56" rx="12" class="sv-led"/>
+        <text x="348" y="34" text-anchor="middle" class="tw">Short call +</text><text x="348" y="52" text-anchor="middle" class="tw">written summary</text>
+        <path d="M140 66v34" class="sv-line"/><path d="M134 94l6 8 6-8" class="sv-line"/>
+        <text x="156" y="88" class="tm">No</text>
+        <rect x="20" y="104" width="240" height="64" rx="12" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="140" y="130" text-anchor="middle" class="tb">Numbers, decisions</text><text x="140" y="150" text-anchor="middle" class="tb">or a client?</text>
+        <path d="M260 136h22" class="sv-line"/><path d="M276 130l8 6-8 6" class="sv-line"/>
+        <text x="271" y="126" text-anchor="middle" class="tm">Yes</text>
+        <rect x="286" y="112" width="124" height="48" rx="12" class="sv-led"/>
+        <text x="348" y="142" text-anchor="middle" class="tw">Email</text>
+        <path d="M140 168v34" class="sv-line"/><path d="M134 196l6 8 6-8" class="sv-line"/>
+        <text x="156" y="190" class="tm">No</text>
+        <rect x="20" y="206" width="240" height="48" rx="12" class="sv-hi"/>
+        <text x="140" y="236" text-anchor="middle" class="th">Chat</text>
+      </svg>
+      <figcaption>Choose the channel.</figcaption>
+    </figure>
+
+    <h3 id="p1-listen"><span class="k">Skill 2</span>Listening: hear what was meant</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Active listening means giving full attention, checking your understanding and asking questions before you answer.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Kluger and Itzchakov (2022) reviewed research on listening at work. They conclude that listening is linked to, and probably a cause of, better job performance, leadership, trust, job attitudes and well-being. For a graduate this cuts rework: you take instructions from many people, and one misheard instruction can cost hours.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Mr Tanaka, a client in Tokyo, says, “That would be difficult.” Linh listens for what is not said. In high-context settings this can be a polite no (Hall, 1976), so she asks, “What would make it possible?”</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Paraphrase before you leave: “So you need the revised model, not just the summary, by Friday 9 a.m. Is that right?”</p></div>
+
+    <h3 id="p1-lang"><span class="k">Skill 3</span>Understanding new languages: workplace English and beyond</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Learning the language of the workplace: professional English, finance terms, abbreviations such as EOD, and the accents and first languages of your colleagues.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Tenzer et al. (2014) interviewed 90 team members, leaders and senior managers in 15 multinational teams at three German car companies. They found that language barriers shaped how trustworthy colleagues seemed, and that surface differences in language were read as deeper differences between people. Fluency is judged as competence, so a graduate working in a second language is judged on more than the work. The sample is from the car industry, so the same effect in banks is likely but not proven.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Linh writes in her second language. She replaces “let’s circle back” with “let’s talk again on Thursday at 10” and keeps a list of new terms.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Learn five new work terms a week. Swap idioms for dates and numbers. When unsure, ask: “Do you mean…?”</p></div>
+
+    <h3 id="p1-culture"><span class="k">Skill 4</span>Knowledge of different cultures: read patterns, not stereotypes</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Knowing how cultures differ in communication style, time and authority, and using that knowledge as a starting guess that you then check.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Hall (1976) distinguished low-context cultures, where meaning sits in the words, from high-context cultures, where it also sits in relationships and what is left unsaid. Meyer’s (2014) Culture Map adds eight scales, including how people give negative feedback, disagree and view deadlines. Hofstede Insights (n.d.) scores power distance, the acceptance of unequal authority, at 70 for Vietnam and 35 for the UK. These are national averages, not predictions for any one person.</p></div>
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>What you hear or see</th><th>A graduate may read it as</th><th>It may be meant as</th></tr></thead>
+      <tbody>
+        <tr><td>“No rush.”</td><td>Take your time</td><td>A softened request, not a cancelled one</td></tr>
+        <tr><td>Silence after your idea</td><td>Agreement</td><td>Thinking, respect or quiet disagreement</td></tr>
+        <tr><td>“That won’t work.”</td><td>Rudeness</td><td>Honest, unpersonal feedback in a direct culture</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 420 330" role="img" aria-label="Two panels. Mr Hart says no rush and means today, please. Linh hears take your time.">
+        <rect x="0" y="0" width="420" height="150" rx="12" class="sv-paper" stroke="var(--rule)" stroke-width="1.5"/>
+        <use href="#av-hart" x="16" y="30" width="64" height="64"/>
+        <rect x="96" y="30" width="110" height="44" rx="14" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M112 74l-6 14 24-14z" class="sv-card" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="100" y="66" width="30" height="9" class="sv-card"/>
+        <text x="151" y="58" text-anchor="middle" class="tb" style="font-size:16px">No rush.</text>
+        <text x="226" y="36" class="tm">Mr Hart means</text>
+        <rect x="226" y="44" width="180" height="56" rx="18" class="sv-hi"/>
+        <text x="316" y="78" text-anchor="middle" class="th">Today, please.</text>
+        <rect x="0" y="176" width="420" height="150" rx="12" class="sv-paper" stroke="var(--rule)" stroke-width="1.5"/>
+        <use href="#av-linh" x="16" y="206" width="64" height="64"/>
+        <text x="100" y="206" class="tm">Linh hears</text>
+        <rect x="100" y="214" width="190" height="56" rx="18" class="sv-card" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="195" y="248" text-anchor="middle" class="tb" style="font-size:16px">Take your time.</text>
+      </svg>
+      <figcaption>Same words, two meanings.</figcaption>
+    </figure>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Raised to respect seniority, Linh answers “Yes, understood” while confused, because questioning a manager feels like a challenge. In a low power distance workplace, asking looks like engagement.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Before meeting someone from a new country, spend five minutes with Meyer’s country comparison. Then observe and revise your guess.</p></div>
+
+    <h3 id="p1-open"><span class="k">Skill 5</span>Open-mindedness: pause before you judge</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Being willing to suspend judgement, consider other ways of working and ask before assuming. It does not mean agreeing with everything; you can keep your view after you have listened.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Van der Zee and Van Oudenhoven (2001) identified five traits linked to multicultural effectiveness: cultural empathy, open-mindedness, social initiative, flexibility and emotional stability. Open-mindedness here means an unprejudiced attitude towards people with other norms and values. Because it is partly an attitude, it can be practised.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Priya prefers calls; Nam prefers written updates. Linh’s first reaction is that one of them is “wrong”. She tries both for a week and learns when each works.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Assume good intent. Ask one “why” question a day: “What is the thinking behind this approach?”</p></div>
+
+    <h3 id="p1-body"><span class="k">Skill 6</span>Body language: read and send the silent signals</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Nonverbal signals: facial expression, eye contact, gestures, posture, tone, silence and personal space, now including camera on or off and the mute button.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Ekman and Friesen (1969) described display rules, the norms that tell people when to show, hide or tone down emotion; these differ between cultures and situations. Hall (1966) showed that comfortable personal distance also varies by culture. So a nod, a smile or a long silence may not mean what you expect.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>On a video call, Mr Tanaka nods while Linh speaks. In some cultures a nod means “I am following you”, not “I agree”, so Linh confirms the decision in words and in the chat.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Watch one senior colleague for a week. On video calls, keep the camera at eye level, nod to show you are listening and confirm decisions in writing.</p></div>
+
+    <h3 id="p1-tech"><span class="k">Skill 7</span>Technology skills: the digital layer under everything</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Using office software, collaboration platforms, data tools and AI safely and critically.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>The World Economic Forum (2025) lists AI and big data, networks and cybersecurity, and technological literacy as the three fastest-growing skills to 2030. NACE (2021) also counts technology among its eight competencies. In finance, Excel is still the working language, but data literacy, asking where a number came from, matters more than formula tricks. Part 3 shows how technology makes accurate work faster.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Linh is tempted to paste a client table into a public AI tool to save time. She stops, checks the bank’s policy and uses the approved tool instead.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Learn three Excel shortcuts a week. Read your employer’s data and AI policy in week one. Never paste client information into a public tool.</p></div>
+
+    <h3 id="p1-clubs"><span class="k">Skill 8</span>Joining associations, organisations and clubs</h3>
+    <div class="blk"><span class="tag">What it means</span><p>Taking part in student societies, professional associations and workplace networks, ideally with a small role.</p></div>
+    <div class="blk"><span class="tag">Why it matters</span><p>Milner et al. (2016) surveyed 852 undergraduates and held focus groups with 95 more to see how students view the role of extra-curricular activities in building employability skills. They conclude that the value of these activities is widely recognised and that universities should support students who want to take part. This is evidence of perceptions, not proof of hiring outcomes. Granovetter (1973) offers one mechanism: acquaintances outside your close circle, the “weak ties”, bring information your close friends already share with you. A club is a weak-tie factory.</p></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Linh joins the bank’s graduate network and a finance society. A contact from the Tokyo office explains how Mr Tanaka’s company likes to receive proposals.</p></div>
+    <div class="blk try"><span class="tag">Try this</span><p>Join one group and take a small role, such as treasurer or event helper. Have one coffee chat a month with someone outside your team. Protect your rest (see Part 2).</p></div>
+
+    <h3>Others: professionalism and analytical thinking</h3>
+    <p>Two more skills run through every list. Professionalism means reliability, punctuality and confidentiality, which are non-negotiable in finance (NACE, 2021). Analytical thinking is the top core skill across industries, considered essential by around seven in ten employers (World Economic Forum, 2025). Together they decide whether people trust your numbers.</p>
+
+    <h2>Skills at a glance</h2>
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Skill</th><th>Core behaviour</th><th>Key evidence</th><th>First step this month</th></tr></thead>
+      <tbody>
+        <tr><td>1 Communication</td><td>Clear message, right channel</td><td>NACE (2026); Daft &amp; Lengel (1986)</td><td>Two-line recap after every briefing</td></tr>
+        <tr><td>2 Listening</td><td>Paraphrase, then ask</td><td>Kluger &amp; Itzchakov (2022)</td><td>Repeat each deadline back</td></tr>
+        <tr><td>3 New languages</td><td>Plain words, new terms</td><td>Tenzer et al. (2014)</td><td>Five new terms a week</td></tr>
+        <tr><td>4 Cultures</td><td>Patterns as hypotheses</td><td>Hall (1976); Meyer (2014)</td><td>Read one country comparison</td></tr>
+        <tr><td>5 Open-mindedness</td><td>Ask “why” before judging</td><td>Van der Zee &amp; Van Oudenhoven (2001)</td><td>One “why” question a day</td></tr>
+        <tr><td>6 Body language</td><td>Observe, confirm in words</td><td>Ekman &amp; Friesen (1969); Hall (1966)</td><td>Watch one senior colleague</td></tr>
+        <tr><td>7 Technology</td><td>Use tools, check outputs</td><td>World Economic Forum (2025)</td><td>Three Excel shortcuts a week</td></tr>
+        <tr><td>8 Clubs</td><td>Join, take a role, network</td><td>Milner et al. (2016); Granovetter (1973)</td><td>Join one group</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Your 30-60-90 day plan</h2>
+    <p>Do not wait to be told what is expected; investigate. Watkins (2013) frames the first 90 days of a new role as the window in which you build credibility and momentum. His advice comes from practitioner experience rather than controlled studies, so use it as a structure and check it against your own workplace.</p>
+    <ul class="steps long">
+      <li><strong>Days 1-30 · Learn the rules</strong>Read your job description and ask, “What does a great first quarter look like?” Listen before you speak and note how people request, refuse and give feedback (skills 2, 4, 6). Start an “expectations log”: a one-page list of what each person expects, by when and in what format. Meet five colleagues, including one from another culture or office.</li>
+      <li><strong>Days 31-60 · Contribute</strong>Send a two-line recap after meetings (skill 1). Ask for feedback every two weeks and find a mentor. Join one association or club (skill 8). Practise one technology skill a week (skill 7).</li>
+      <li><strong>Days 61-90 · Own it</strong>Rate yourself 1-5 on the eight skills, pick the weakest and set a specific goal, such as “lead the next team update”. Present one improvement to your manager and review the expectations log with them. Ask what the next 90 days should look like.</li>
+    </ul>
+
+    <h2 class="plain">Join the conversation</h2>
+    <div data-poll="p1-norush"></div>
+    <div data-poll="p1-skill"></div>
+    <div data-convo="p1"></div>
+    <p><strong>Next up:</strong> <a href="#stress-less">Stress Less, Perform Better</a></p>
+
+    <aside class="refs" data-x>
+      <h2 class="plain">References</h2>
+      <ul>
+        <li>Daft, R. L., &amp; Lengel, R. H. (1986). Organizational information requirements, media richness and structural design. <em>Management Science, 32</em>(5), 554-571.</li>
+        <li>Earley, P. C., &amp; Ang, S. (2003). <em>Cultural intelligence: Individual interactions across cultures</em>. Stanford University Press.</li>
+        <li>Ekman, P., &amp; Friesen, W. V. (1969). The repertoire of nonverbal behavior: Categories, origins, usage, and coding. <em>Semiotica, 1</em>(1), 49-98. <a href="https://doi.org/10.1515/semi.1969.1.1.49">https://doi.org/10.1515/semi.1969.1.1.49</a></li>
+        <li>Granovetter, M. S. (1973). The strength of weak ties. <em>American Journal of Sociology, 78</em>(6), 1360-1380.</li>
+        <li>Hall, E. T. (1966). <em>The hidden dimension</em>. Doubleday.</li>
+        <li>Hall, E. T. (1976). <em>Beyond culture</em>. Anchor Press/Doubleday.</li>
+        <li>Hofstede Insights. (n.d.). <em>Country comparison tool</em>. Retrieved December 3, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool">https://www.theculturefactor.com/country-comparison-tool</a></li>
+        <li>Kluger, A. N., &amp; Itzchakov, G. (2022). The power of listening at work. <em>Annual Review of Organizational Psychology and Organizational Behavior, 9</em>, 121-146. <a href="https://doi.org/10.1146/annurev-orgpsych-012420-091013">https://doi.org/10.1146/annurev-orgpsych-012420-091013</a></li>
+        <li>Meyer, E. (2014). <em>The culture map: Breaking through the invisible boundaries of global business</em>. PublicAffairs.</li>
+        <li>Milner, S., Cousins, W., &amp; McGowan, I. (2016). Does all work and no play make a dull graduate? Perceptions of extra-curricular activities and employability. <em>Journal of Perspectives in Applied Academic Practice, 4</em>(1), 13-18.</li>
+        <li>National Association of Colleges and Employers. (2021). <em>Career readiness: Competencies for a career-ready workforce</em>. <a href="https://www.naceweb.org/career-readiness/competencies/career-readiness-defined">https://www.naceweb.org/career-readiness/competencies/career-readiness-defined</a></li>
+        <li>National Association of Colleges and Employers. (2026). <em>Job Outlook 2026: Spring update</em>. <a href="https://www.naceweb.org/job-outlook/">https://www.naceweb.org/job-outlook/</a></li>
+        <li>Tenzer, H., Pudelko, M., &amp; Harzing, A.-W. (2014). The impact of language barriers on trust formation in multinational teams. <em>Journal of International Business Studies, 45</em>(5), 508-535. <a href="https://doi.org/10.1057/jibs.2013.64">https://doi.org/10.1057/jibs.2013.64</a></li>
+        <li>Van der Zee, K. I., &amp; Van Oudenhoven, J. P. (2001). The Multicultural Personality Questionnaire: Reliability and validity of self- and other ratings of multicultural effectiveness. <em>Journal of Research in Personality, 35</em>(3), 278-288.</li>
+        <li>Watkins, M. D. (2013). <em>The first 90 days: Proven strategies for getting up to speed faster and smarter</em> (Updated and expanded ed.). Harvard Business Review Press.</li>
+        <li>World Economic Forum. (2025). <em>The future of jobs report 2025</em>. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/">https://www.weforum.org/publications/the-future-of-jobs-report-2025/</a></li>
+      </ul>
+    </aside>
+    <nav class="pager" data-x aria-label="Posts"><a href="#home">← Home</a><a href="#stress-less">Stress Less →</a></nav>
+  </article>
+</section>
+
+<!-- ============ POST 2 ============ -->
+<section class="page" data-page="stress-less" hidden>
+  <header class="post-head grid-paper"><div class="col">
+    <p class="eyebrow" data-x>Part 2 · Stress Less, Perform Better</p>
+    <h1 class="title">Sunday Night Dread Is Real: How to Handle Pressure in Your First Job</h1>
+    <p class="question" data-x>How can new graduates manage workplace stress? The causes, consequences and management of stress in a first job.</p>
+  </div></header>
+  <article class="col prose">
+    <h2 class="plain">It’s month-end and everything is on fire</h2>
+    <p>It is the last Thursday of the month. Linh’s reconciliation will not balance. Mr Hart moves the deadline to 9 a.m. tomorrow, a client email lands, and Priya, working in another time zone, pings for the numbers. Linh’s chest tightens. Is this normal pressure, or the start of something worse? Telling the difference is a professional skill.</p>
+
+    <h2 class="plain">Overview: cause, consequence, management</h2>
+    <p>Stress is not weakness. It is what happens when demands seem to be greater than the resources we have to meet them. This post follows the order your assignment asks for: the <strong>cause</strong> of stress among new graduates, its <strong>consequence</strong> for health, performance and relationships, and its <strong>management</strong>, with an honest verdict on what works.</p>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 420 126" role="img" aria-label="Three boxes in a row with arrows: Cause, which is why it starts; Consequence, which is what it does; Management, which is what helps.">
+        <rect x="8" y="14" width="116" height="64" rx="12" class="sv-alert-t" stroke="var(--alert)" stroke-width="2"/>
+        <text x="66" y="52" text-anchor="middle" class="tb">Cause</text>
+        <path d="M126 46h20" class="sv-line"/><path d="M140 40l8 6-8 6" class="sv-line"/>
+        <rect x="152" y="14" width="116" height="64" rx="12" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="210" y="52" text-anchor="middle" class="tb">Consequence</text>
+        <path d="M270 46h20" class="sv-line"/><path d="M284 40l8 6-8 6" class="sv-line"/>
+        <rect x="296" y="14" width="116" height="64" rx="12" class="sv-led"/>
+        <text x="354" y="52" text-anchor="middle" class="tw" style="font-size:15px">Management</text>
+        <text x="66" y="104" text-anchor="middle" class="tm">why it starts</text>
+        <text x="210" y="104" text-anchor="middle" class="tm">what it does</text>
+        <text x="354" y="104" text-anchor="middle" class="tm">what helps</text>
+      </svg>
+      <figcaption>How this post is organised.</figcaption>
+    </figure>
+    <ol class="toc" data-x aria-label="Sections">
+      <li><button type="button" data-jump="p2-causes">Cause</button></li>
+      <li><button type="button" data-jump="p2-cons">Consequence</button></li>
+      <li><button type="button" data-jump="p2-mgmt">Management</button></li>
+    </ol>
+    <div class="spot">
+      <span class="tag">Theory spotlight · Transactional model of stress and coping</span>
+      <p>Lazarus and Folkman (1984) argue that stress is not just a situation. It depends on how a person appraises the demand against the resources they believe they have. They also separate two kinds of coping: problem-focused coping changes the situation, and emotion-focused coping manages your reaction to it. We use this split to judge each strategy in the Management section.</p>
+    </div>
+
+    <h2 id="p2-causes">Cause: why graduates feel it first</h2>
+    <p>The problem is widespread. Deloitte’s (2026) survey of more than 22,500 Gen Z and millennial respondents in 44 countries found 34% of Gen Zs feel stressed or anxious all or most of the time, and long working hours and lack of recognition lead the job-related stressors. Five causes stand out for new graduates.</p>
+
+    <h3><span class="k">Cause 1</span>All work, no play: workload and long hours</h3>
+    <p>Finance is known for peaks: month-end, audits and deal cycles. A Wall Street Oasis survey of 475 bankers found juniors averaging at least 80 hours a week (NBC News, 2021). A meta-analysis of 25 studies with more than 600,000 people found that working 55 hours or more a week, compared with 35-40 hours, was linked to a 13% higher risk of coronary heart disease and a 33% higher risk of stroke (Kivimäki et al., 2015). The World Health Organization and International Labour Organization (2021) estimate that about 9% of the world’s population works such hours. When work crowds out rest and play, the body has no time to recover.</p>
+
+    <h3><span class="k">Cause 2</span>Heavy demands, little control</h3>
+    <p>Karasek’s (1979) demand-control model predicts the highest strain when demands are high and control is low. That is the graduate’s position: many deadlines, little say over priorities.</p>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 400 300" role="img" aria-label="Grid of demands against control. High demands with low control is high strain, where Linh sits at month-end. High demands with high control is active. Low demands with low control is passive. Low demands with high control is low strain.">
+        <rect x="60" y="10" width="160" height="120" class="sv-alert-t" stroke="var(--alert)" stroke-width="2"/>
+        <rect x="220" y="10" width="160" height="120" class="sv-card" stroke="var(--rule)" stroke-width="1.5"/>
+        <rect x="60" y="130" width="160" height="120" class="sv-card" stroke="var(--rule)" stroke-width="1.5"/>
+        <rect x="220" y="130" width="160" height="120" class="sv-led-t" stroke="var(--rule)" stroke-width="1.5"/>
+        <text x="72" y="34" class="ta" style="font-size:16px">High strain</text>
+        <text x="232" y="34" class="tb">Active</text>
+        <text x="72" y="154" class="tb">Passive</text>
+        <text x="232" y="154" class="tb">Low strain</text>
+        <circle cx="120" cy="88" r="9" class="sv-alert"/>
+        <text x="136" y="93" class="t" style="font-weight:700">Linh, month-end</text>
+        <text x="140" y="270" text-anchor="middle" class="tm">Low control</text>
+        <text x="300" y="270" text-anchor="middle" class="tm">High control</text>
+        <text transform="translate(40 70) rotate(-90)" text-anchor="middle" class="tm">High demands</text>
+        <text transform="translate(40 190) rotate(-90)" text-anchor="middle" class="tm">Low demands</text>
+      </svg>
+      <figcaption>Karasek’s demand-control model (1979).</figcaption>
+    </figure>
+
+    <h3><span class="k">Cause 3</span>Feeling like an impostor</h3>
+    <p>Clance and Imes (1978) described the impostor phenomenon: the fear of being exposed as less capable than others believe. New graduates, surrounded by experienced colleagues, are especially open to it. They stay late to hide gaps instead of asking for help.</p>
+
+    <h3><span class="k">Cause 4</span>Cultural and language friction</h3>
+    <p>Working in a second language is tiring, and language barriers affect how much colleagues trust each other (Tenzer et al., 2014). Culture matters too. Hofstede Insights (n.d.) scores power distance at 70 for Vietnam and 35 for the UK, so asking a manager for help or declining extra work may feel risky to some graduates and normal to others.</p>
+
+    <h3><span class="k">Cause 5</span>Hybrid isolation and blurred boundaries</h3>
+    <p>Fewer chances to ask a quick question or read the room make problems grow in private. The WHO Director-General adds that teleworking has become the norm in many industries, often blurring the boundaries between home and work (WHO &amp; ILO, 2021).</p>
+
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Cause</th><th>What it looks like for Linh</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Long hours</td><td>Month-end deadline moved to 9 a.m.</td><td>NBC News (2021); Kivimäki et al. (2015)</td></tr>
+        <tr><td>Low control</td><td>Three managers, three “urgent” tasks</td><td>Karasek (1979)</td></tr>
+        <tr><td>Impostor feelings</td><td>Stays late rather than ask</td><td>Clance &amp; Imes (1978)</td></tr>
+        <tr><td>Culture and language</td><td>Hesitates to question Mr Hart</td><td>Tenzer et al. (2014); Hofstede Insights (n.d.)</td></tr>
+        <tr><td>Isolation and no boundaries</td><td>Answers email at midnight</td><td>WHO &amp; ILO (2021)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="p2-cons">Consequence: when pressure turns harmful</h2>
+    <p>A little pressure helps. The consequences appear when it is heavy and lasts.</p>
+
+    <h3><span class="k">Consequence 1</span>On the body</h3>
+    <p>The same evidence on long hours links them to heart disease and stroke. The WHO and ILO (2021) estimate that 745,000 people died in 2016 from stroke (398,000) and heart disease (347,000) after working at least 55 hours a week. These are estimates for long hours in general, not only for stress. The authors of the meta-analysis suggest that unhealthy behaviours and repeated triggering of the stress response may play a part (Kivimäki et al., 2015).</p>
+
+    <h3><span class="k">Consequence 2</span>On the mind</h3>
+    <p>Chronic overload can become burnout. The World Health Organization (2019) describes it as a syndrome resulting from chronic workplace stress that has not been successfully managed, marked by exhaustion, mental distance or cynicism about the job, and reduced professional efficacy. WHO classes it as an occupational phenomenon, not a medical condition. The Deloitte (2026) figures above show how common anxiety is among young workers.</p>
+
+    <h3><span class="k">Consequence 3</span>On performance</h3>
+    <p>The Yerkes-Dodson law (Yerkes &amp; Dodson, 1908) describes performance rising with arousal up to a point, then falling, especially on complex tasks. It began in animal experiments, so treat the curve as a guide, not a measurement. In finance, the “too much” side is costly: an exhausted analyst is more likely to mistype a number a client relies on.</p>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 400 270" role="img" aria-label="Inverted U curve of performance against pressure. Too little pressure and too much pressure both lower performance. Linh at month-end is on the overloaded side.">
+        <rect x="40" y="14" width="113" height="190" class="sv-shade"/>
+        <rect x="153" y="14" width="114" height="190" class="sv-led-t"/>
+        <rect x="267" y="14" width="113" height="190" class="sv-alert-t"/>
+        <path d="M40 204H380M40 204V14" class="sv-line"/>
+        <path d="M40 196C110 196 130 40 210 40S310 196 380 196" class="sv-curve"/>
+        <circle cx="299" cy="118" r="9" class="sv-alert"/>
+        <path d="M304 110L336 72" class="sv-line" style="stroke-width:1"/>
+        <text x="380" y="62" text-anchor="end" class="t" style="font-weight:700">Linh, month-end</text>
+        <text x="96" y="224" text-anchor="middle" class="tm">Too little</text>
+        <text x="210" y="224" text-anchor="middle" class="tm">In the zone</text>
+        <text x="323" y="224" text-anchor="middle" class="tm">Overloaded</text>
+        <text x="210" y="256" text-anchor="middle" class="tm">Pressure →</text>
+        <text transform="translate(22 110) rotate(-90)" text-anchor="middle" class="tm">Performance</text>
+      </svg>
+      <figcaption>The Yerkes-Dodson curve (1908): a guide, not a measurement.</figcaption>
+    </figure>
+
+    <h3><span class="k">Consequence 4</span>On relationships and career</h3>
+    <p>The cynicism stage of burnout (WHO, 2019) pushes people to withdraw from colleagues. Withdrawal removes the social support that protects against stress (Cohen &amp; Wills, 1985), so the problem feeds itself.</p>
+
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Level</th><th>Consequence</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Body</td><td>Higher risk of heart disease and stroke</td><td>Kivimäki et al. (2015); WHO &amp; ILO (2021)</td></tr>
+        <tr><td>Mind</td><td>Anxiety; burnout (exhaustion, cynicism, reduced efficacy)</td><td>Deloitte (2026); WHO (2019)</td></tr>
+        <tr><td>Performance</td><td>More errors once pressure passes the optimum</td><td>Yerkes &amp; Dodson (1908)</td></tr>
+        <tr><td>Relationships</td><td>Withdrawal; less support</td><td>WHO (2019); Cohen &amp; Wills (1985)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="p2-mgmt">Management: what actually helps</h2>
+    <p>Following Lazarus and Folkman (1984), start with strategies that change the situation, because Karasek’s model points to control as the lever, then add strategies that manage your reaction. Each strategy below gets a verdict.</p>
+
+    <h3><span class="k">Strategy 1</span>Express your feelings<span class="pill emo">emotion-focused</span></h3>
+    <p>Cohen and Wills (1985) reviewed the evidence and found support for the buffering hypothesis: social support protects people most when they are under stress. Linh tells Priya, a trusted peer, “I am worried about month-end,” and learns that everyone feels it. <strong>Verdict:</strong> strong evidence, free to try. In hierarchical cultures, begin with a peer or mentor rather than a manager.</p>
+
+    <h3><span class="k">Strategy 2</span>Know your strengths<span class="pill both">both</span></h3>
+    <p>Seligman et al. (2005) tested happiness exercises in an online experiment. Using a personal signature strength in a new way increased happiness and reduced depressive symptoms for six months. Linh’s strength is accuracy, so she builds a checklist for the reconciliation and offers to coach others. <strong>Verdict:</strong> promising, but the study used general adults, not graduates at work.</p>
+
+    <h3><span class="k">Strategy 3</span>Follow your schedule<span class="pill">problem-focused</span></h3>
+    <p>A review of 32 studies found that time-management behaviours relate to a greater sense of control over time, higher job satisfaction and better health, and to lower stress, although the link to performance is unclear (Claessens et al., 2007). Linh blocks the reconciliation for 9:30-11:30. <strong>Verdict:</strong> good for stress, unproven for performance. Part 3 compares methods.</p>
+
+    <h3><span class="k">Strategy 4</span>Organise work properly: detailed plans and work-sharing<span class="pill">problem-focused</span></h3>
+    <p>Karasek’s (1979) model says control reduces strain, and a written plan is control you can see. Linh breaks the month-end task into steps with owners and dates, and shares the data-gathering with Nam. <strong>Verdict:</strong> high impact, because it attacks the cause rather than the symptom.</p>
+
+    <h3><span class="k">Strategy 5</span>Take part in outdoor physical activity<span class="pill emo">emotion-focused</span></h3>
+    <p>Barton and Pretty (2010) combined 10 UK studies with 1,252 participants. Activity in green surroundings improved mood and self-esteem, and the largest gain came from short sessions, with smaller gains after that. Linh walks round the park at lunch. <strong>Verdict:</strong> easy and effective for mood, but it treats symptoms, not causes.</p>
+
+    <h3><span class="k">Strategy 6</span>Balance work and daily life<span class="pill">problem-focused</span></h3>
+    <p>Given the link between long hours and cardiovascular disease (Kivimäki et al., 2015; WHO &amp; ILO, 2021), a firm finishing time is a health decision. Linh mutes work notifications after 7 p.m. and books one non-work activity each week. <strong>Verdict:</strong> essential, though it needs your employer’s agreement in peak weeks.</p>
+
+    <h3><span class="k">Strategy 7</span>Learn to say “no”<span class="pill">problem-focused</span></h3>
+    <p>Saying no, or “not yet”, is assertiveness. Evidence for its stress benefit is mixed. In a small Japanese trial, 22 nurses took two 90-minute assertiveness sessions, and their job-stress scores did not change significantly (Nakamura et al., 2017). The study had no control group. <strong>Verdict:</strong> useful, but not a magic fix, and harder where power distance is high. Reframe “no” as a priority question: “I can finish the reconciliation by 5 p.m. If the client reply is also urgent, which should come first?”</p>
+
+    <h3><span class="k">Strategy 8</span>Others: sleep, employer support and professional help<span class="pill both">both</span></h3>
+    <p>Use manager one-to-ones and your employer’s support service. If symptoms of burnout last, see a health professional. The WHO and ILO (2021) also stress that governments, employers and workers should agree limits together, so management is not only your job.</p>
+
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Strategy</th><th>Type</th><th>Evidence</th><th>Our verdict</th></tr></thead>
+      <tbody>
+        <tr><td>1 Express feelings</td><td>Emotion-focused</td><td>Cohen &amp; Wills (1985)</td><td>Strong; start with a peer</td></tr>
+        <tr><td>2 Know your strengths</td><td>Both</td><td>Seligman et al. (2005)</td><td>Promising; not tested at work</td></tr>
+        <tr><td>3 Follow a schedule</td><td>Problem-focused</td><td>Claessens et al. (2007)</td><td>Good for stress</td></tr>
+        <tr><td>4 Plan and share work</td><td>Problem-focused</td><td>Karasek (1979)</td><td>High impact</td></tr>
+        <tr><td>5 Outdoor activity</td><td>Emotion-focused</td><td>Barton &amp; Pretty (2010)</td><td>Easy; treats symptoms</td></tr>
+        <tr><td>6 Balance work and life</td><td>Problem-focused</td><td>Kivimäki et al. (2015)</td><td>Essential</td></tr>
+        <tr><td>7 Say “no”</td><td>Problem-focused</td><td>Nakamura et al. (2017)</td><td>Mixed evidence</td></tr>
+        <tr><td>8 Support and help</td><td>Both</td><td>WHO &amp; ILO (2021)</td><td>Use it early</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>The Pressure Reset: our three-step routine</h3>
+    <ol class="cards">
+      <li><strong>Name it:</strong> “I’m overloaded, not incapable.”</li>
+      <li><strong>Size it:</strong> list every task and mark what is truly due today.</li>
+      <li><strong>Shrink it:</strong> do the next small step, then reprioritise or ask for help.</li>
+    </ol>
+
+    <h2 class="plain">Join the conversation</h2>
+    <div data-poll="p2-stress"></div>
+    <div data-poll="p2-strategy"></div>
+    <div data-convo="p2"></div>
+    <div class="note"><p>If pressure feels constant, talk to someone you trust, your employer’s support service or a health professional. This blog is not medical advice.</p></div>
+
+    <aside class="refs" data-x>
+      <h2 class="plain">References</h2>
+      <ul>
+        <li>Barton, J., &amp; Pretty, J. (2010). What is the best dose of nature and green exercise for improving mental health? A multi-study analysis. <em>Environmental Science &amp; Technology, 44</em>(10), 3947-3955. <a href="https://doi.org/10.1021/es903183r">https://doi.org/10.1021/es903183r</a></li>
+        <li>Clance, P. R., &amp; Imes, S. A. (1978). The imposter phenomenon in high achieving women: Dynamics and therapeutic intervention. <em>Psychotherapy: Theory, Research &amp; Practice, 15</em>(3), 241-247.</li>
+        <li>Claessens, B. J. C., van Eerde, W., Rutte, C. G., &amp; Roe, R. A. (2007). A review of the time management literature. <em>Personnel Review, 36</em>(2), 255-276. <a href="https://doi.org/10.1108/00483480710726136">https://doi.org/10.1108/00483480710726136</a></li>
+        <li>Cohen, S., &amp; Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. <em>Psychological Bulletin, 98</em>(2), 310-357. <a href="https://doi.org/10.1037/0033-2909.98.2.310">https://doi.org/10.1037/0033-2909.98.2.310</a></li>
+        <li>Deloitte. (2026, October 8). <em>Mental health at work: Insights from Deloitte Global’s 2026 Gen Z and millennial survey</em>. <a href="https://www.deloitte.com/global/en/issues/work/world-mental-health-day.html">https://www.deloitte.com/global/en/issues/work/world-mental-health-day.html</a></li>
+        <li>Hofstede Insights. (n.d.). <em>Country comparison tool</em>. Retrieved December 3, 2026, from <a href="https://www.theculturefactor.com/country-comparison-tool">https://www.theculturefactor.com/country-comparison-tool</a></li>
+        <li>Karasek, R. A., Jr. (1979). Job demands, job decision latitude, and mental strain: Implications for job redesign. <em>Administrative Science Quarterly, 24</em>(2), 285-308.</li>
+        <li>Kivimäki, M., Jokela, M., Nyberg, S. T., Singh-Manoux, A., Fransson, E. I., Alfredsson, L., Bjorner, J. B., Borritz, M., Burr, H., Casini, A., Clays, E., De Bacquer, D., Dragano, N., Erbel, R., Geuskens, G. A., Hamer, M., Hooftman, W. E., Houtman, I. L., Jöckel, K.-H., . . . Virtanen, M. (2015). Long working hours and risk of coronary heart disease and stroke: A systematic review and meta-analysis of published and unpublished data for 603,838 individuals. <em>The Lancet, 386</em>(10005), 1739-1746. <a href="https://doi.org/10.1016/S0140-6736(15)60295-1">https://doi.org/10.1016/S0140-6736(15)60295-1</a></li>
+        <li>Lazarus, R. S., &amp; Folkman, S. (1984). <em>Stress, appraisal, and coping</em>. Springer.</li>
+        <li>Nakamura, Y., Yoshinaga, N., Tanoue, H., Kato, S., Nakamura, S., Aoishi, K., . . . Shiraishi, Y. (2017). Development and evaluation of a modified brief assertiveness training for nurses in the workplace: A single-group feasibility study. <em>BMC Nursing, 16</em>, Article 29. <a href="https://doi.org/10.1186/s12912-017-0224-4">https://doi.org/10.1186/s12912-017-0224-4</a></li>
+        <li>NBC News. (2021). <em>Wall Street analysts battle weight loss, high blood pressure and mental health issues from long hours</em>. <a href="https://www.nbcnews.com/business/markets/wall-street-analysts-battle-weight-loss-high-blood-pressure-mental-n1264342">https://www.nbcnews.com/business/markets/wall-street-analysts-battle-weight-loss-high-blood-pressure-mental-n1264342</a></li>
+        <li>Seligman, M. E. P., Steen, T. A., Park, N., &amp; Peterson, C. (2005). Positive psychology progress: Empirical validation of interventions. <em>American Psychologist, 60</em>(5), 410-421. <a href="https://doi.org/10.1037/0003-066X.60.5.410">https://doi.org/10.1037/0003-066X.60.5.410</a></li>
+        <li>Tenzer, H., Pudelko, M., &amp; Harzing, A.-W. (2014). The impact of language barriers on trust formation in multinational teams. <em>Journal of International Business Studies, 45</em>(5), 508-535. <a href="https://doi.org/10.1057/jibs.2013.64">https://doi.org/10.1057/jibs.2013.64</a></li>
+        <li>World Health Organization. (2019, May 28). <em>Burn-out an “occupational phenomenon”: International Classification of Diseases</em>. <a href="https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases">https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases</a></li>
+        <li>World Health Organization &amp; International Labour Organization. (2021, May 17). <em>Long working hours increasing deaths from heart disease and stroke: WHO, ILO</em> [News release]. <a href="https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo">https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo</a></li>
+        <li>Yerkes, R. M., &amp; Dodson, J. D. (1908). The relation of strength of stimulus to rapidity of habit-formation. <em>Journal of Comparative Neurology and Psychology, 18</em>(5), 459-482.</li>
+      </ul>
+    </aside>
+    <nav class="pager" data-x aria-label="Posts"><a href="#workplace-ready">← Day One</a><a href="#work-smarter">Work Smarter →</a></nav>
+  </article>
+</section>
+
+<!-- ============ POST 3 ============ -->
+<section class="page" data-page="work-smarter" hidden>
+  <header class="post-head grid-paper"><div class="col">
+    <p class="eyebrow" data-x>Part 3 · Work Smarter, Not Harder</p>
+    <h1 class="title">Same Tasks, Different Finish Times: How Smart Graduates Get More Done</h1>
+    <p class="question" data-x>How can new graduates achieve high workplace efficiency? The methods that improve accuracy, quality and speed.</p>
+  </div></header>
+  <article class="col prose">
+    <h2 class="plain">Two graduates, same Monday</h2>
+    <p>Linh and her colleague Nam receive identical tasks. Linh leaves at 8 p.m. Nam leaves at 5:30 and is praised on Friday. Nam is not cleverer; he works to a system.</p>
+
+    <h2 class="plain">Overview: what “high efficiency” means</h2>
+    <p>In finance, efficiency means three things at once: <strong>accurate</strong> work, of <strong>good quality</strong>, done <strong>fast</strong>. Speed without accuracy is dangerous; accuracy without speed misses deadlines. Drucker (1967) added a distinction: efficiency is doing things right, effectiveness is doing the right things. A beautifully formatted report nobody asked for is efficient but ineffective. This post examines three groups of methods, technology, teamwork and good work habits, and then shows how to audit your own.</p>
+    <figure class="fig" data-x>
+      <svg viewBox="0 0 420 232" role="img" aria-label="A banner reading high efficiency: accurate, good quality, fast, held up by three pillars: technology, teamwork and good work habits.">
+        <rect x="10" y="8" width="400" height="56" rx="12" class="sv-hi"/>
+        <text x="210" y="31" text-anchor="middle" class="th" style="font-size:17px">High efficiency</text>
+        <text x="210" y="52" text-anchor="middle" class="th" style="font-size:13px">accurate · good quality · fast</text>
+        <path d="M82 64v20M210 64v20M338 64v20" class="sv-line"/>
+        <rect x="22" y="84" width="120" height="126" rx="10" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M22 116V94a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v22z" class="sv-led"/>
+        <text x="82" y="106" text-anchor="middle" class="tw">Technology</text>
+        <text x="82" y="140" text-anchor="middle" class="t">analyse</text><text x="82" y="162" text-anchor="middle" class="t">calculate</text><text x="82" y="184" text-anchor="middle" class="t">evaluate</text>
+        <rect x="150" y="84" width="120" height="126" rx="10" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M150 116V94a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v22z" class="sv-led"/>
+        <text x="210" y="106" text-anchor="middle" class="tw">Teamwork</text>
+        <text x="210" y="140" text-anchor="middle" class="t">roles</text><text x="210" y="162" text-anchor="middle" class="t">mutual trust</text><text x="210" y="184" text-anchor="middle" class="t">closed loop</text>
+        <rect x="278" y="84" width="120" height="126" rx="10" class="sv-card" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M278 116V94a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v22z" class="sv-led"/>
+        <text x="338" y="106" text-anchor="middle" class="tw">Good habits</text>
+        <text x="338" y="140" text-anchor="middle" class="t">focus</text><text x="338" y="162" text-anchor="middle" class="t">discipline</text><text x="338" y="184" text-anchor="middle" class="t">clear requests</text>
+        <path d="M10 218H410" class="sv-line" style="stroke-width:3"/>
+      </svg>
+      <figcaption>Three groups of methods, one goal.</figcaption>
+    </figure>
+    <ol class="toc" data-x aria-label="The methods">
+      <li><button type="button" data-jump="p3-tech">Technology</button></li>
+      <li><button type="button" data-jump="p3-team">Teamwork</button></li>
+      <li><button type="button" data-jump="p3-habits">Good work habits</button></li>
+      <li><button type="button" data-jump="p3-audit">Others: your audit</button></li>
+    </ol>
+    <div class="spot">
+      <span class="tag">Theory spotlight · Goal-setting theory</span>
+      <p>Locke and Latham (2002) summarise 35 years of research: specific, challenging goals, backed by feedback and commitment, lead to higher performance than vague “do your best” goals. Every method below works better with a specific target attached, such as “reconcile all 40 accounts by 11:30 with zero unexplained breaks”.</p>
+    </div>
+
+    <h2 id="p3-tech">Technology: analyse, calculate and check, faster</h2>
+    <p>Technology helps graduates analyse, calculate and critically evaluate quickly. The evidence is strong, but so are its warnings.</p>
+    <ul>
+      <li><strong>Faster and better:</strong> in an experiment with 453 college-educated professionals, access to ChatGPT cut the time taken on mid-level writing tasks by 40% and raised rated quality by 18% (Noy &amp; Zhang, 2023). The tasks lasted 20-30 minutes and did not demand precise factual accuracy, so real work may differ.</li>
+      <li><strong>Only inside the frontier:</strong> in a field experiment with 758 consultants, those using GPT-4 on tasks within AI’s capability finished 12.2% more subtasks, about 25% faster, with work rated about 32% higher. On a task outside that frontier, the share of correct answers fell from 84.5% without AI to 70.6% with it (Dell’Acqua et al., 2026). Knowing when not to trust the tool is itself the skill.</li>
+      <li><strong>Tools do not guarantee accuracy:</strong> Powell et al. (2009) audited 50 operational spreadsheets and found errors in 94% of them, with cell error rates between 0.9% and 1.8%. Finance runs on spreadsheets, so checking is part of the method.</li>
+    </ul>
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Task</th><th>Technology</th><th>Why it is faster</th><th>The check you still do</th></tr></thead>
+      <tbody>
+        <tr><td>Reconcile accounts</td><td>Excel lookups, pivot tables</td><td>Matching in seconds, not hours</td><td>Totals tie to source; no unexplained breaks</td></tr>
+        <tr><td>Draft a routine email</td><td>Approved AI assistant</td><td>Faster first draft (Noy &amp; Zhang, 2023)</td><td>Facts, tone, no client data</td></tr>
+        <tr><td>Analyse a data set</td><td>Excel or BI tool</td><td>Repeats the same steps without fatigue</td><td>Sense-check size; ask where numbers came from</td></tr>
+        <tr><td>Track team tasks</td><td>Shared tracker</td><td>One source of truth</td><td>Every task has an owner and date</td></tr>
+      </tbody>
+    </table></div>
+    <div class="blk linh"><span class="tag">Linh’s day</span><p>Linh builds a reconciliation template with lookup formulas and a “difference” column that must equal zero. The template saves her an hour; the zero-check catches a typo before Mr Hart does.</p></div>
+
+    <h2 id="p3-team">Teamwork: efficiency is a team sport</h2>
+    <p>Salas et al. (2005) reviewed the teamwork literature and proposed five core components: team leadership, mutual performance monitoring, backup behaviour, adaptability and team orientation. Three mechanisms hold them together: shared mental models, closed-loop communication and mutual trust. In closed-loop communication the sender gives the message, the receiver confirms it, and the sender checks that the confirmation is right. Linh’s “Just to confirm, you need X by Friday 9 a.m. London time?” is exactly that.</p>
+    <p>Edmondson (1999) studied 51 work teams in a manufacturing company and found that team psychological safety, a shared belief that it is safe to take interpersonal risks, was associated with learning behaviour. In a bank this means admitting a mistake early, when it is cheap to fix.</p>
+    <p>Culture adds a twist. Meyer (2014) contrasts linear-time cultures, where schedules and deadlines are firm, with flexible-time cultures, where plans adapt to circumstances; Hall (1959) described similar monochronic and polychronic patterns. So Mr Hart’s “by Friday” may mean Friday 9 a.m. to him and Friday evening to Priya. Three habits help:</p>
+    <ul>
+      <li><strong>State deadlines fully:</strong> date, time and time zone.</li>
+      <li><strong>Hand over with a four-line brief:</strong> purpose, deliverable, deadline, format.</li>
+      <li><strong>Write first, meet second:</strong> send written updates, then hold short meetings with agendas. Choose the channel as in <a href="#workplace-ready">Part 1</a>.</li>
+    </ul>
+
+    <h2 id="p3-habits">Good work habits: focus, discipline and clear communication</h2>
+    <h3><span class="k">Habit 1</span>Focus</h3>
+    <p>Mark et al. (2008) found that interrupted workers finished tasks faster but reported more stress, frustration, time pressure and effort. Mark has also reported that returning to an interrupted task takes about 23 minutes on average (Pattison, 2008). Newport (2016) calls protected, distraction-free effort “deep work”. Individuals differ, so test a method rather than copy it.</p>
+    <h3><span class="k">Habit 2</span>Discipline, dedication and hard work</h3>
+    <p>Barrick and Mount (1991) found that conscientiousness, being organised, dependable and persistent, was the one personality trait consistently related to job performance across all occupational groups they studied. A later synthesis of 54 meta-analyses put its link with job performance at about .20, which is real but modest (Zell &amp; Lesick, 2022). The practical message is that habits, not talent alone, drive results. Turn dedication into routines: a fixed start-up ritual, a daily top-three list and a weekly review.</p>
+    <h3><span class="k">Habit 3</span>Clear communication</h3>
+    <p>Most rework starts with an unclear request. Use the four-line brief above and closed-loop confirmation (Salas et al., 2005). Part 1 explains how to do this across cultures.</p>
+
+    <h3>Five time-management methods compared</h3>
+    <p>No single method wins; match the method to the task.</p>
+    <div class="tablewrap"><table class="w4">
+      <thead><tr><th>Method</th><th>Best for</th><th>Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td>Eisenhower matrix (Covey, 1989)</td><td>Morning triage when everything feels urgent</td><td>“Urgent” may be someone else’s priority; check with your manager</td></tr>
+        <tr><td>Pomodoro: 25 minutes’ work, 5 minutes’ break (Cirillo, 2018)</td><td>Repetitive work such as data entry and reconciliations</td><td>Breaks can interrupt complex modelling</td></tr>
+        <tr><td>Time-blocking</td><td>Reserving fixed slots for analysis</td><td>Ad hoc requests; leave buffer time</td></tr>
+        <tr><td>Deep work (Newport, 2016)</td><td>Complex analysis, writing, modelling</td><td>Needs your manager’s agreement to be unreachable</td></tr>
+        <tr><td>Two-minute rule (Allen, 2001)</td><td>Clearing small emails and admin</td><td>Tiny tasks can become procrastination</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="fig" data-x>
+      <div class="eis">
+        <div></div><div class="eis-h">Urgent</div><div class="eis-h">Not urgent</div>
+        <div class="eis-v">Important</div>
+        <div class="q do"><b>Do now</b><span>Reconciliation due 9 a.m.</span></div>
+        <div class="q plan"><b>Schedule</b><span>Learn three Excel shortcuts</span></div>
+        <div class="eis-v">Not important</div>
+        <div class="q ask"><b>Delegate or ask</b><span>A colleague’s quick request</span></div>
+        <div class="q drop"><b>Drop</b><span>Re-reading old emails</span></div>
+      </div>
+      <figcaption>The Eisenhower matrix, filled in with Linh’s tasks.</figcaption>
+    </figure>
+    <p>A review of 32 studies found that time-management behaviours relate to perceived control of time, job satisfaction and health, and to lower stress, but the link to performance is unclear (Claessens et al., 2007). So these methods are best treated as experiments. Our verdict: use the Eisenhower matrix to choose, time-blocking or deep work to protect focus, and Pomodoro for routine tasks. Here is Linh’s Tuesday:</p>
+    <ul class="timeline">
+      <li><strong>9:00</strong>triage eleven tasks; only three are important and urgent.</li>
+      <li><strong>9:30-11:30</strong>time-block the reconciliation, chat status set to “focused”.</li>
+      <li><strong>11:30</strong>apply the two-minute rule to the inbox.</li>
+      <li><strong>Afternoon</strong>Pomodoro rounds for data entry.</li>
+    </ul>
+
+    <h2 id="p3-audit">Others: audit your own efficiency</h2>
+    <p>The best method is the one you have tested on yourself. This four-step audit applies goal-setting theory to your own day.</p>
+    <ol class="cards">
+      <li><strong>Track:</strong> log your time for three days.</li>
+      <li><strong>Spot:</strong> find your three biggest time-drains.</li>
+      <li><strong>Test:</strong> choose one method, set a specific target and use it for two weeks.</li>
+      <li><strong>Review:</strong> compare before and after, and show your manager the result.</li>
+    </ol>
+    <p>Linh’s audit showed she checked email every few minutes. She moved to three scheduled checks a day and finished her reconciliation an hour earlier.</p>
+    <div data-audit></div>
+
+    <h2 class="plain">Join the conversation</h2>
+    <div data-poll="p3-method"></div>
+    <div data-challenge></div>
+    <div data-convo="p3"></div>
+    <div class="note"><p><strong>Where Linh is now:</strong> across three posts she has decoded “no rush”, reset under pressure and started leaving on time. Your first job will have its own unwritten rules. Share yours below, and come back for the next scenario.</p></div>
+
+    <aside class="refs" data-x>
+      <h2 class="plain">References</h2>
+      <ul>
+        <li>Allen, D. (2001). <em>Getting things done: The art of stress-free productivity</em>. Viking.</li>
+        <li>Barrick, M. R., &amp; Mount, M. K. (1991). The Big Five personality dimensions and job performance: A meta-analysis. <em>Personnel Psychology, 44</em>(1), 1-26. <a href="https://doi.org/10.1111/j.1744-6570.1991.tb00688.x">https://doi.org/10.1111/j.1744-6570.1991.tb00688.x</a></li>
+        <li>Cirillo, F. (2018). <em>The Pomodoro technique: The acclaimed time-management system that has transformed how we work</em>. Currency.</li>
+        <li>Claessens, B. J. C., van Eerde, W., Rutte, C. G., &amp; Roe, R. A. (2007). A review of the time management literature. <em>Personnel Review, 36</em>(2), 255-276. <a href="https://doi.org/10.1108/00483480710726136">https://doi.org/10.1108/00483480710726136</a></li>
+        <li>Covey, S. R. (1989). <em>The 7 habits of highly effective people</em>. Free Press.</li>
+        <li>Dell’Acqua, F., McFowland, E., III, Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. <em>Organization Science, 37</em>(2), 403-423.</li>
+        <li>Drucker, P. F. (1967). <em>The effective executive</em>. Harper &amp; Row.</li>
+        <li>Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <em>Administrative Science Quarterly, 44</em>(2), 350-383. <a href="https://doi.org/10.2307/2666999">https://doi.org/10.2307/2666999</a></li>
+        <li>Hall, E. T. (1959). <em>The silent language</em>. Doubleday.</li>
+        <li>Locke, E. A., &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. <em>American Psychologist, 57</em>(9), 705-717. <a href="https://doi.org/10.1037/0003-066X.57.9.705">https://doi.org/10.1037/0003-066X.57.9.705</a></li>
+        <li>Mark, G., Gudith, D., &amp; Klocke, U. (2008). The cost of interrupted work: More speed and stress. In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp. 107-110). ACM. <a href="https://doi.org/10.1145/1357054.1357072">https://doi.org/10.1145/1357054.1357072</a></li>
+        <li>Meyer, E. (2014). <em>The culture map: Breaking through the invisible boundaries of global business</em>. PublicAffairs.</li>
+        <li>Newport, C. (2016). <em>Deep work: Rules for focused success in a distracted world</em>. Grand Central Publishing.</li>
+        <li>Noy, S., &amp; Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <em>Science, 381</em>(6654), 187-192. <a href="https://doi.org/10.1126/science.adh2586">https://doi.org/10.1126/science.adh2586</a></li>
+        <li>Pattison, K. (2008, July 28). <em>Worker, interrupted: The cost of task switching</em>. Fast Company. <a href="https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching">https://www.fastcompany.com/944128/worker-interrupted-cost-task-switching</a></li>
+        <li>Powell, S. G., Baker, K. R., &amp; Lawson, B. (2009). Errors in operational spreadsheets. <em>Journal of Organizational and End User Computing, 21</em>(3), 24-36.</li>
+        <li>Salas, E., Sims, D. E., &amp; Burke, C. S. (2005). Is there a “big five” in teamwork? <em>Small Group Research, 36</em>(5), 555-599. <a href="https://doi.org/10.1177/1046496405277134">https://doi.org/10.1177/1046496405277134</a></li>
+        <li>Zell, E., &amp; Lesick, T. L. (2022). Big five personality traits and performance: A quantitative synthesis of 50+ meta-analyses. <em>Journal of Personality, 90</em>(4), 559-573. <a href="https://doi.org/10.1111/jopy.12683">https://doi.org/10.1111/jopy.12683</a></li>
+      </ul>
+    </aside>
+    <nav class="pager" data-x aria-label="Posts"><a href="#stress-less">← Stress Less</a><a href="#community">Community →</a></nav>
+  </article>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="page" data-page="community" hidden>
+  <header class="post-head grid-paper"><div class="col">
+    <p class="eyebrow" data-x>Community</p>
+    <h1 class="title">Vote, comment, share.</h1>
+    <p class="question" data-x>Everything you add on this device appears below.</p>
+  </div></header>
+  <div class="col prose">
+    <h2 class="plain" style="margin-top:2rem">Ask a Grad</h2>
+    <div data-ask></div>
+    <h2 class="plain">Your comments</h2>
+    <div id="board"></div>
+    <ul class="start" data-x>
+      <li><a href="#workplace-ready"><span class="no">Part 1</span><h3>Day One at the Bank</h3></a></li>
+      <li><a href="#stress-less"><span class="no">Part 2</span><h3>Sunday Night Dread Is Real</h3></a></li>
+      <li><a href="#work-smarter"><span class="no">Part 3</span><h3>Same Tasks, Different Finish Times</h3></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" data-x>Group blog · BAV6014FIN Employability Skills in Finance · Characters are fictional</footer>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+/* memory first, so polls and comments still work for this visit if browser storage is blocked; storage is a best-effort extra */
+const mem={};
+const store={
+  get(k,d){
+    if(Object.prototype.hasOwnProperty.call(mem,k))return mem[k]===null?d:mem[k];
+    try{const v=localStorage.getItem(k);if(v){mem[k]=JSON.parse(v);return mem[k]}}catch(e){}
+    return d;
+  },
+  set(k,v){mem[k]=v;try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+function h(tag,attrs,...kids){
+  const n=document.createElement(tag);
+  for(const k in (attrs||{})){
+    const v=attrs[k];
+    if(k==='class')n.className=v;
+    else if(k==='text')n.textContent=v;
+    else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!==null&&v!==undefined)n.setAttribute(k,v===true?'':v);
+  }
+  kids.flat().forEach(c=>{if(c!==null&&c!==undefined)n.append(c)});
+  return n;
+}
+let uid=0; const nid=p=>p+(++uid);
+
+/* ---------- content config ---------- */
+const POLLS={
+  'home-stage':{q:'Are you about to start work, or already working?',opts:[['soon','About to start'],['now','Already working']]},
+  'p1-norush':{q:'It is 4 p.m. and Mr Hart says “no rush.” What do you do?',opts:[['a','(A) Go home'],['b','(B) Send it tonight'],['c','(C) Ask, “Would 9 a.m. tomorrow work?”']]},
+  'p2-stress':{q:'How stressed are you this week? (1 = calm, 5 = overloaded.)',note:'Results are anonymous.',scale:true,opts:[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']]},
+  'p1-skill':{q:'Which of the eight skills is hardest for you right now?',opts:[['comm','1 Communication'],['listen','2 Listening'],['lang','3 New languages'],['culture','4 Different cultures'],['open','5 Open-mindedness'],['body','6 Body language'],['tech','7 Technology'],['clubs','8 Clubs and associations']]},
+  'p2-strategy':{q:'Which stress-management strategy will you try first?',opts:[['feel','Express your feelings'],['strength','Know your strengths'],['schedule','Follow a schedule'],['plan','Plan and share work'],['outdoor','Outdoor activity'],['balance','Balance work and life'],['no','Learn to say “no”']]},
+  'p3-method':{q:'Which method will you try first?',opts:[['eis','Eisenhower'],['pomo','Pomodoro'],['block','Time-blocking'],['deep','Deep work'],['two','Two-minute rule']]}
+};
+/* Survey totals collected by the team from real respondents go here, e.g. {'p1-norush':{a:12,b:3,c:20}}. Empty until the team adds them. */
+const TALLY={};
+const CONVOS={
+  p1:[{tag:'Comment below',text:'When did someone’s words surprise you at work or university?'},{tag:'Practise',text:'Pick one of the eight skills and name one small thing you will do this week to build it.'}],
+  p2:[{tag:'Role-play',text:'It is 5 p.m. and your manager adds a task. Write your most polite “not yet” in the comments.'},{tag:'Share',text:'Which strategy from the Management table has helped you, and how?'}],
+  p3:[{tag:'7-day challenge',text:'use your chosen method for a week, then comment with one result.'},{tag:'Share',text:'which shortcut or habit saves you the most time?'}]
+};
+const POSTS={p1:['Day One','workplace-ready'],p2:['Stress Less','stress-less'],p3:['Work Smarter','work-smarter']};
+
+/* ---------- router ---------- */
+const PAGES=['home','workplace-ready','stress-less','work-smarter','community'];
+function route(){
+  let k=decodeURIComponent(location.hash.slice(1));
+  if(PAGES.indexOf(k)<0)k='home';
+  $$('.page').forEach(p=>{p.hidden=p.dataset.page!==k});
+  $$('nav.menu a').forEach(a=>{
+    if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  try{window.scrollTo(0,0)}catch(e){}
+  if(k==='community')renderBoard();
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- polls ---------- */
+function mountPoll(host){
+  const id=host.dataset.poll,cfg=POLLS[id]; if(!cfg)return;
+  const qid=nid('pq'); const tally=TALLY[id]||{};
+  const wrap=h('div',{class:'widget'});
+  wrap.append(h('h3',{id:qid,text:cfg.q}));
+  if(cfg.note)wrap.append(h('p',{class:'sub',text:cfg.note}));
+  const opts=h('div',{class:'opts'+(cfg.scale?' scale':''),role:'group','aria-labelledby':qid});
+  const status=h('p',{class:'status','aria-live':'polite'});
+  const btns={};
+  cfg.opts.forEach(o=>{
+    const b=h('button',{type:'button',class:'optbtn','aria-pressed':'false'});
+    const bar=h('span',{class:'bar'}); const lab=h('span',{class:'lab',text:o[1]}); const pct=h('span',{class:'pct'});
+    b.append(bar,lab,pct); btns[o[0]]=b;
+    b.addEventListener('click',()=>{store.set('gr:vote:'+id,o[0]);paint()});
+    opts.append(b);
+  });
+  wrap.append(opts);
+  if(cfg.scale)wrap.append(h('div',{class:'scale-ends'},h('span',{text:'calm'}),h('span',{text:'overloaded'})));
+  wrap.append(status); host.replaceChildren(wrap);
+  function paint(){
+    const own=store.get('gr:vote:'+id,null);
+    let total=0; const counts={};
+    cfg.opts.forEach(o=>{counts[o[0]]=(tally[o[0]]||0)+(own===o[0]?1:0);total+=counts[o[0]]});
+    cfg.opts.forEach(o=>{
+      const b=btns[o[0]]; const p=total?Math.round(counts[o[0]]/total*100):0;
+      b.setAttribute('aria-pressed',own===o[0]?'true':'false');
+      b.firstChild.style.width=own?p+'%':'0';
+      b.lastChild.textContent=own?p+'%':'';
+    });
+    status.replaceChildren();
+    if(own){
+      status.append(total+(total===1?' vote. ':' votes. ')+'Your answer is marked. ');
+      status.append(h('button',{type:'button',class:'linkbtn',text:'Change answer',onclick:()=>{store.set('gr:vote:'+id,null);paint()}}));
+    }else status.textContent='Choose an answer to see the results.';
+  }
+  paint();
+}
+
+/* ---------- comment boxes ---------- */
+function fmt(t){try{return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function mountConvo(host){
+  const id=host.dataset.convo,prompts=CONVOS[id]; if(!prompts)return;
+  let sel=0; const key='gr:c:'+id;
+  const wrap=h('div',{class:'widget'});
+  const chips=h('div',{class:'chips',role:'group','aria-label':'Prompt'});
+  const prompt=h('p',{class:'prompt'});
+  const taId=nid('ta'),nmId=nid('nm');
+  const ta=h('textarea',{id:taId,maxlength:'600'});
+  const nm=h('input',{id:nmId,type:'text',maxlength:'40',autocomplete:'off'});
+  const list=h('ul',{class:'comments'});
+  const msg=h('span',{class:'hint','aria-live':'polite',text:'Saved on this device only.'});
+  function setSel(i){
+    sel=i;
+    $$('.chip',chips).forEach((c,j)=>c.setAttribute('aria-pressed',j===i?'true':'false'));
+    prompt.replaceChildren(h('strong',{text:prompts[i].tag+': '}),document.createTextNode(prompts[i].text));
+  }
+  if(prompts.length>1)prompts.forEach((p,i)=>chips.append(h('button',{type:'button',class:'chip','aria-pressed':'false',text:p.tag,onclick:()=>setSel(i)})));
+  function render(){
+    const items=store.get(key,[]); list.replaceChildren();
+    if(!items.length){list.append(h('li',{class:'hint',text:'No comments yet.'}));return}
+    items.slice().reverse().forEach((c,ri)=>{
+      const idx=items.length-1-ri;
+      list.append(h('li',{},
+        h('div',{class:'cmeta'},h('span',{text:c.name||'Guest'}),h('span',{class:'ctag',text:c.tag}),h('span',{text:fmt(c.t)}),
+          h('button',{type:'button',class:'linkbtn',text:'Delete',onclick:()=>{const a=store.get(key,[]);a.splice(idx,1);store.set(key,a);render()}})),
+        h('p',{class:'ctext',text:c.text})));
+    });
+  }
+  const post=h('button',{type:'button',class:'btn',text:'Post comment',onclick:()=>{
+    const text=ta.value.trim(); if(!text){msg.textContent='Write a comment first.';ta.focus();return}
+    const a=store.get(key,[]); a.push({text:text.slice(0,600),name:nm.value.trim().slice(0,40),tag:prompts[sel].tag,t:Date.now()});
+    store.set(key,a); ta.value=''; msg.textContent='Posted. Saved on this device only.'; render();
+  }});
+  wrap.append(chips,prompt,h('label',{class:'lbl','for':taId,text:'Your comment'}),ta,h('label',{class:'lbl','for':nmId,text:'Name (optional)'}),nm,
+    h('div',{class:'row'},post,msg),list);
+  host.replaceChildren(wrap); setSel(0); render();
+}
+
+/* ---------- efficiency audit ---------- */
+const AT=[['focus','Focused work','var(--ledger)'],['interrupt','Interrupted work','var(--alert)'],['meet','Meetings','var(--blue)'],['admin','Admin and email','var(--muted)']];
+function mountAudit(host){
+  const key='gr:audit'; const wrap=h('div',{class:'widget'});
+  wrap.append(h('h3',{text:'Try your own Efficiency Audit'}));
+  const wId=nid('aw'),mId=nid('am'),tId=nid('at');
+  const what=h('input',{id:wId,type:'text',maxlength:'60',placeholder:'e.g. Month-end reconciliation'});
+  const mins=h('input',{id:mId,type:'number',min:'1',max:'600',inputmode:'numeric',placeholder:'30'});
+  const type=h('select',{id:tId},AT.map(t=>h('option',{value:t[0],text:t[1]})));
+  const msg=h('p',{class:'status','aria-live':'polite'});
+  const bar=h('div',{class:'stack',role:'img'}); const legend=h('ul',{class:'legend'}); const entries=h('ul',{class:'entries'});
+  const tip=h('p',{class:'status'});
+  function render(){
+    const items=store.get(key,[]);
+    const sums={}; AT.forEach(t=>sums[t[0]]=0); let total=0;
+    items.forEach(e=>{sums[e.type]+=e.mins;total+=e.mins});
+    bar.replaceChildren(); legend.replaceChildren(); entries.replaceChildren();
+    AT.forEach(t=>{
+      const p=total?Math.round(sums[t[0]]/total*100):0;
+      const seg=h('span'); seg.style.width=(total?sums[t[0]]/total*100:0)+'%'; seg.style.background=t[2]; bar.append(seg);
+      const sw=h('i'); sw.style.background=t[2];
+      legend.append(h('li',{},sw,h('span',{text:t[1]+': '+sums[t[0]]+' min ('+p+'%)'})));
+    });
+    bar.setAttribute('aria-label',total?AT.map(t=>t[1]+' '+Math.round(sums[t[0]]/total*100)+'%').join(', '):'No entries yet');
+    items.forEach((e,i)=>{
+      const tl=AT.filter(t=>t[0]===e.type)[0];
+      entries.append(h('li',{},h('span',{text:e.what}),h('span',{class:'em',text:e.mins+' min · '+tl[1]}),
+        h('button',{type:'button',class:'linkbtn',text:'Remove',onclick:()=>{const a=store.get(key,[]);a.splice(i,1);store.set(key,a);render()}})));
+    });
+    if(!total)tip.textContent='Add a few entries to see your split.';
+    else if(sums.interrupt/total>=0.25)tip.textContent='A quarter or more of your tracked time was interrupted. Try time-blocking or deep work for your most complex task.';
+    else tip.textContent='Most of your time is protected. Keep it up.';
+  }
+  const add=h('button',{type:'button',class:'btn',text:'Add entry',onclick:()=>{
+    const m=parseInt(mins.value,10); const w=what.value.trim();
+    if(!w||!(m>0)){msg.textContent='Add what you did and the minutes.';return}
+    const a=store.get(key,[]); a.push({what:w.slice(0,60),mins:Math.min(m,600),type:type.value}); store.set(key,a);
+    what.value='';mins.value='';msg.textContent='';render(); what.focus();
+  }});
+  const copy=h('button',{type:'button',class:'btn ghost',text:'Copy summary',onclick:()=>{
+    const items=store.get(key,[]); const total=items.reduce((s,e)=>s+e.mins,0);
+    const lines=['My Efficiency Audit ('+total+' min tracked)'].concat(AT.map(t=>t[1]+': '+items.filter(e=>e.type===t[0]).reduce((s,e)=>s+e.mins,0)+' min'));
+    try{navigator.clipboard.writeText(lines.join('\n')).then(()=>{msg.textContent='Copied.'},()=>{msg.textContent='Copy is not available here.'})}catch(e){msg.textContent='Copy is not available here.'}
+  }});
+  const clear=h('button',{type:'button',class:'btn ghost',text:'Clear all',onclick:()=>{store.set(key,[]);render()}});
+  wrap.append(
+    h('div',{class:'audit-form'},
+      h('div',{class:'wide-c'},h('label',{class:'lbl','for':wId,text:'What did you do?'}),what),
+      h('div',{},h('label',{class:'lbl','for':mId,text:'Minutes'}),mins),
+      h('div',{},h('label',{class:'lbl','for':tId,text:'Type'}),type),
+      h('div',{class:'wide-c'},add)),
+    msg,bar,legend,tip,entries,h('div',{class:'row'},copy,clear),h('p',{class:'hint',text:'Saved on this device only.'}));
+  host.replaceChildren(wrap); render();
+}
+
+/* ---------- 7-day challenge ---------- */
+function mountChallenge(host){
+  const key='gr:challenge'; const st=store.get(key,{method:'eis',days:[false,false,false,false,false,false,false]});
+  const wrap=h('div',{class:'widget'}); wrap.append(h('h3',{text:'7-day challenge tracker'}));
+  const sId=nid('cm');
+  const sel=h('select',{id:sId},[['eis','Eisenhower'],['pomo','Pomodoro'],['block','Time-blocking'],['deep','Deep work'],['two','Two-minute rule']].map(o=>h('option',{value:o[0],text:o[1]})));
+  sel.value=st.method; sel.addEventListener('change',()=>{st.method=sel.value;store.set(key,st)});
+  const days=h('div',{class:'days',role:'group','aria-label':'Days'}); const count=h('p',{class:'status','aria-live':'polite'});
+  function paint(){
+    const n=st.days.filter(Boolean).length; count.textContent=n+' of 7 days done.';
+    $$('.day',days).forEach((b,i)=>b.setAttribute('aria-pressed',st.days[i]?'true':'false'));
+  }
+  for(let i=0;i<7;i++)days.append(h('button',{type:'button',class:'day','aria-pressed':'false',text:'Day '+(i+1),onclick:()=>{st.days[i]=!st.days[i];store.set(key,st);paint()}}));
+  wrap.append(h('label',{class:'lbl','for':sId,text:'My method'}),sel,days,count,h('p',{class:'hint',text:'Saved on this device only.'}));
+  host.replaceChildren(wrap); paint();
+}
+
+/* ---------- ask a grad + board ---------- */
+function mountAsk(host){
+  const key='gr:ask'; const wrap=h('div',{class:'widget'});
+  const id=nid('ak'); const ta=h('textarea',{id:id,maxlength:'400'}); const msg=h('span',{class:'hint','aria-live':'polite',text:'Saved on this device only.'});
+  wrap.append(h('label',{class:'lbl','for':id,text:'What do you want to know about starting work?'}),ta,
+    h('div',{class:'row'},h('button',{type:'button',class:'btn',text:'Save question',onclick:()=>{
+      const t=ta.value.trim(); if(!t){msg.textContent='Write a question first.';return}
+      const a=store.get(key,[]); a.push({text:t.slice(0,400),tag:'Ask a Grad',t:Date.now()}); store.set(key,a); ta.value=''; msg.textContent='Saved on this device only.'; renderBoard();
+    }}),msg));
+  host.replaceChildren(wrap);
+}
+function renderBoard(){
+  const host=$('#board'); if(!host)return; host.replaceChildren();
+  const all=[];
+  ['p1','p2','p3'].forEach(id=>store.get('gr:c:'+id,[]).forEach(c=>all.push({text:c.text,name:c.name,tag:c.tag,t:c.t,post:id})));
+  store.get('gr:ask',[]).forEach(c=>all.push({text:c.text,tag:c.tag,t:c.t,post:null}));
+  all.sort((a,b)=>b.t-a.t);
+  if(!all.length){host.append(h('p',{class:'hint',text:'Nothing here yet. Comment on a post and it appears here.'}));return}
+  const ul=h('ul',{class:'comments'});
+  all.forEach(c=>{
+    const meta=h('div',{class:'cmeta'},h('span',{text:c.name||'Guest'}),h('span',{class:'ctag',text:c.tag}));
+    if(c.post)meta.append(h('a',{href:'#'+POSTS[c.post][1],text:POSTS[c.post][0]}));
+    meta.append(h('span',{text:fmt(c.t)}));
+    ul.append(h('li',{},meta,h('p',{class:'ctext',text:c.text})));
+  });
+  host.append(ul);
+}
+
+/* ---------- jump buttons (table of contents) ---------- */
+document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('[data-jump]'); if(!b)return;
+  const t=document.getElementById(b.dataset.jump); if(!t)return;
+  let reduce=false; try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(err){}
+  t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  t.setAttribute('tabindex','-1'); try{t.focus({preventScroll:true})}catch(err){}
+});
+
+/* ---------- boot ---------- */
+$$('[data-poll]').forEach(mountPoll);
+$$('[data-convo]').forEach(mountConvo);
+$$('[data-audit]').forEach(mountAudit);
+$$('[data-challenge]').forEach(mountChallenge);
+$$('[data-ask]').forEach(mountAsk);
+route();
+})();
+</script>
+</body>
+</html>
